@@ -1,0 +1,45 @@
+vehicle_category,make,model,variant,fuel_type,cubic_capacity,ex_showroom_price_inr,segment,market_weight,data_provenance
+PRIVATE_CAR,Maruti Suzuki,Alto K10,VXi,PETROL,998,505000,Hatchback,4.5,derived
+PRIVATE_CAR,Maruti Suzuki,Wagon R,ZXi,PETROL,1197,628000,Hatchback,6.0,derived
+PRIVATE_CAR,Maruti Suzuki,Wagon R,VXi CNG,CNG,998,645000,Hatchback,4.0,derived
+PRIVATE_CAR,Maruti Suzuki,Swift,ZXi,PETROL,1197,830000,Hatchback,7.5,derived
+PRIVATE_CAR,Maruti Suzuki,Baleno,Alpha,PETROL,1197,942000,Premium Hatchback,6.5,derived
+PRIVATE_CAR,Maruti Suzuki,Brezza,ZXi,PETROL,1462,1115000,Compact SUV,6.0,derived
+PRIVATE_CAR,Maruti Suzuki,Ertiga,ZXi,CNG,1462,1188000,MPV,4.5,derived
+PRIVATE_CAR,Hyundai,Grand i10 Nios,Sportz,PETROL,1197,722000,Hatchback,4.5,derived
+PRIVATE_CAR,Hyundai,i20,Sportz,PETROL,1197,837000,Premium Hatchback,4.5,derived
+PRIVATE_CAR,Hyundai,Venue,SX,PETROL,1197,1105000,Compact SUV,4.5,derived
+PRIVATE_CAR,Hyundai,Creta,SX,PETROL,1497,1527000,Mid SUV,6.5,derived
+PRIVATE_CAR,Hyundai,Creta,SX Diesel,DIESEL,1493,1685000,Mid SUV,4.0,derived
+PRIVATE_CAR,Tata,Tiago,XZ Plus,PETROL,1199,705000,Hatchback,3.5,derived
+PRIVATE_CAR,Tata,Punch,Accomplished,PETROL,1199,862000,Micro SUV,6.0,derived
+PRIVATE_CAR,Tata,Nexon,Creative,PETROL,1199,1120000,Compact SUV,5.5,derived
+PRIVATE_CAR,Tata,Nexon EV,Empowered,EV,0,1499000,Compact SUV,2.5,derived
+PRIVATE_CAR,Mahindra,XUV300,W8,PETROL,1197,1150000,Compact SUV,2.5,derived
+PRIVATE_CAR,Mahindra,Scorpio N,Z6,DIESEL,2184,1695000,Full SUV,3.0,derived
+PRIVATE_CAR,Mahindra,XUV700,AX5,DIESEL,2184,1945000,Full SUV,2.5,derived
+PRIVATE_CAR,Honda,City,VX,PETROL,1498,1395000,Sedan,3.0,derived
+PRIVATE_CAR,Kia,Seltos,HTX,PETROL,1497,1520000,Mid SUV,3.5,derived
+PRIVATE_CAR,Toyota,Innova Hycross,GX,PETROL,1987,1977000,MPV,2.5,derived
+TWO_WHEELER,Hero,Splendor Plus,XTEC,PETROL,97,79900,Commuter,11.0,derived
+TWO_WHEELER,Hero,HF Deluxe,Self Drum,PETROL,97,66500,Commuter,6.0,derived
+TWO_WHEELER,Hero,Passion Plus,Standard,PETROL,97,78500,Commuter,4.0,derived
+TWO_WHEELER,Hero,Xtreme 125R,ABS,PETROL,125,99500,Commuter Sport,3.0,derived
+TWO_WHEELER,Honda,Activa 6G,DLX,PETROL,110,80500,Scooter,10.5,derived
+TWO_WHEELER,Honda,Activa 125,Disc,PETROL,124,89900,Scooter,5.0,derived
+TWO_WHEELER,Honda,Shine 125,Disc,PETROL,124,84500,Commuter,7.0,derived
+TWO_WHEELER,Honda,Unicorn,Standard,PETROL,163,111500,Executive,3.5,derived
+TWO_WHEELER,TVS,Jupiter 110,ZX,PETROL,110,82200,Scooter,6.5,derived
+TWO_WHEELER,TVS,Ntorq 125,Race XP,PETROL,125,97500,Scooter,4.0,derived
+TWO_WHEELER,TVS,Apache RTR 160,4V Disc,PETROL,160,128500,Sport,4.5,derived
+TWO_WHEELER,TVS,Raider 125,Split Seat,PETROL,125,98000,Commuter Sport,4.0,derived
+TWO_WHEELER,Bajaj,Platina 100,ES Drum,PETROL,102,68500,Commuter,3.5,derived
+TWO_WHEELER,Bajaj,Pulsar 150,Twin Disc,PETROL,150,118500,Sport,5.5,derived
+TWO_WHEELER,Bajaj,Pulsar N160,Dual ABS,PETROL,165,134500,Sport,3.0,derived
+TWO_WHEELER,Bajaj,Dominar 400,Touring,PETROL,373,231000,Cruiser Sport,1.2,derived
+TWO_WHEELER,Royal Enfield,Classic 350,Halcyon,PETROL,349,195000,Cruiser,5.0,derived
+TWO_WHEELER,Royal Enfield,Hunter 350,Dapper,PETROL,349,170000,Roadster,4.0,derived
+TWO_WHEELER,Royal Enfield,Meteor 350,Stellar,PETROL,349,215000,Cruiser,2.0,derived
+TWO_WHEELER,Suzuki,Access 125,Special Edition,PETROL,124,86500,Scooter,4.5,derived
+TWO_WHEELER,Yamaha,FZ-S FI V4,DLX,PETROL,149,129500,Sport,3.0,derived
+TWO_WHEELER,Ather,450X,3.7 kWh,EV,0,154000,EV Scooter,2.0,derived

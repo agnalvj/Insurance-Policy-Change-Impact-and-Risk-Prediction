@@ -1,0 +1,69 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python Virtual Environments & Bytecode
+.venv/
+venv/
+env/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Testing, Coverage & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js & Frontend Build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Uploaded Customer / Supporting PDF Documents
+storage/documents/*
+!storage/documents/.gitkeep
+
+# Datasets (avoid committing large raw, external, synthetic, or processed files)
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/external/*
+!datasets/external/.gitkeep
+datasets/synthetic/*
+!datasets/synthetic/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+
+# Trained Model Binaries & ML Artifacts
+backend/ml/saved_models/*
+!backend/ml/saved_models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+
+# Logs & Temporary Files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+
+# IDE & OS
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,44 @@
+{
+  "active_version": "v1.0.0",
+  "models": {
+    "v1.0.0-cand-logistic_regression": {
+      "model_version": "v1.0.0-cand-logistic_regression",
+      "algorithm": "Logistic Regression",
+      "status": "ARCHIVED",
+      "artifact_path": "backend/ml/saved_models/v1.0.0-cand-logistic_regression.joblib",
+      "metadata_path": "backend/ml/registry/v1.0.0-cand-logistic_regression_metadata.json",
+      "artifact_sha256": "332a3af00acfab3f61221a72369c7c125d1bdaf99a3c5f085b8e9efdfffac7e9",
+      "default_thresholds": {
+        "low_max": 0.19,
+        "medium_max": 0.37
+      },
+      "trained_at": "2026-12-30T05:57:43.539004+00:00"
+    },
+    "v1.0.0-cand-random_forest": {
+      "model_version": "v1.0.0-cand-random_forest",
+      "algorithm": "Random Forest",
+      "status": "ARCHIVED",
+      "artifact_path": "backend/ml/saved_models/v1.0.0-cand-random_forest.joblib",
+      "metadata_path": "backend/ml/registry/v1.0.0-cand-random_forest_metadata.json",
+      "artifact_sha256": "93223e277a494efaee307f45aa1fbdacc3daa767110d1c2899707eb08fa2c284",
+      "default_thresholds": {
+        "low_max": 0.16,
+        "medium_max": 0.39
+      },
+      "trained_at": "2026-12-30T05:57:43.547234+00:00"
+    },
+    "v1.0.0": {
+      "model_version": "v1.0.0",
+      "algorithm": "XGBoost",
+      "status": "ACTIVE",
+      "artifact_path": "backend/ml/saved_models/v1.0.0.joblib",
+      "metadata_path": "backend/ml/registry/v1.0.0_metadata.json",
+      "artifact_sha256": "9c1b7becc1b3636f69827e85abc07789c29bfcebd618302856f04f4a7c8e612e",
+      "default_thresholds": {
+        "low_max": 0.16,
+        "medium_max": 0.39
+      },
+      "trained_at": "2026-12-30T05:57:43.712957+00:00"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "India Motor Insurance Geographical Zones (Zone A vs Zone B)",
+  "source_hierarchy_tier": 1,
+  "official_source": "India Motor Tariff geographical zoning (Zone A: 8 metro cities; Zone B: rest of India). OD rate multiplier is a documented market assumption (~10-15% higher OD in Zone A).",
+  "zone_list_provenance": "public",
+  "od_multiplier_provenance": "derived",
+  "zone_od_multipliers": {
+    "ZONE_A": 1.12,
+    "ZONE_B": 1.00
+  },
+  "cities": [
+    {"city": "Mumbai", "state": "Maharashtra", "rto_prefix": "MH-01", "zone": "ZONE_A", "weight": 8.0},
+    {"city": "New Delhi", "state": "Delhi", "rto_prefix": "DL-01", "zone": "ZONE_A", "weight": 8.5},
+    {"city": "Bengaluru", "state": "Karnataka", "rto_prefix": "KA-01", "zone": "ZONE_A", "weight": 8.0},
+    {"city": "Hyderabad", "state": "Telangana", "rto_prefix": "TS-09", "zone": "ZONE_A", "weight": 6.0},
+    {"city": "Chennai", "state": "Tamil Nadu", "rto_prefix": "TN-01", "zone": "ZONE_A", "weight": 5.5},
+    {"city": "Pune", "state": "Maharashtra", "rto_prefix": "MH-12", "zone": "ZONE_A", "weight": 5.5},
+    {"city": "Ahmedabad", "state": "Gujarat", "rto_prefix": "GJ-01", "zone": "ZONE_A", "weight": 4.5},
+    {"city": "Kolkata", "state": "West Bengal", "rto_prefix": "WB-01", "zone": "ZONE_A", "weight": 4.0},
+    {"city": "Jaipur", "state": "Rajasthan", "rto_prefix": "RJ-14", "zone": "ZONE_B", "weight": 4.5},
+    {"city": "Lucknow", "state": "Uttar Pradesh", "rto_prefix": "UP-32", "zone": "ZONE_B", "weight": 4.5},
+    {"city": "Kochi", "state": "Kerala", "rto_prefix": "KL-07", "zone": "ZONE_B", "weight": 4.0},
+    {"city": "Chandigarh", "state": "Chandigarh", "rto_prefix": "CH-01", "zone": "ZONE_B", "weight": 2.5},
+    {"city": "Indore", "state": "Madhya Pradesh", "rto_prefix": "MP-09", "zone": "ZONE_B", "weight": 3.5},
+    {"city": "Surat", "state": "Gujarat", "rto_prefix": "GJ-05", "zone": "ZONE_B", "weight": 4.0},
+    {"city": "Coimbatore", "state": "Tamil Nadu", "rto_prefix": "TN-37", "zone": "ZONE_B", "weight": 3.0},
+    {"city": "Nagpur", "state": "Maharashtra", "rto_prefix": "MH-31", "zone": "ZONE_B", "weight": 3.0},
+    {"city": "Bhopal", "state": "Madhya Pradesh", "rto_prefix": "MP-04", "zone": "ZONE_B", "weight": 2.5},
+    {"city": "Visakhapatnam", "state": "Andhra Pradesh", "rto_prefix": "AP-31", "zone": "ZONE_B", "weight": 2.5},
+    {"city": "Patna", "state": "Bihar", "rto_prefix": "BR-01", "zone": "ZONE_B", "weight": 3.0},
+    {"city": "Bhubaneswar", "state": "Odisha", "rto_prefix": "OD-02", "zone": "ZONE_B", "weight": 2.5},
+    {"city": "Ludhiana", "state": "Punjab", "rto_prefix": "PB-10", "zone": "ZONE_B", "weight": 3.0},
+    {"city": "Guwahati", "state": "Assam", "rto_prefix": "AS-01", "zone": "ZONE_B", "weight": 2.0},
+    {"city": "Thiruvananthapuram", "state": "Kerala", "rto_prefix": "KL-01", "zone": "ZONE_B", "weight": 2.5},
+    {"city": "Mysuru", "state": "Karnataka", "rto_prefix": "KA-09", "zone": "ZONE_B", "weight": 3.0}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "MoRTH / IRDAI Base 1-Year Third-Party (TP) Premium Rates & Voluntary Deductibles",
+  "source_hierarchy_tier": 1,
+  "official_source": "Ministry of Road Transport and Highways (MoRTH) notifications in consultation with IRDAI; India Motor Tariff voluntary deductible framework",
+  "gst_rate": 0.18,
+  "uniform_across_zones": true,
+  "provenance": "public",
+  "tp_base_1yr_inr": {
+    "PRIVATE_CAR": [
+      {"max_cc_inclusive": 1000, "base_premium_inr": 2094, "label": "Not exceeding 1,000 cc"},
+      {"max_cc_inclusive": 1500, "base_premium_inr": 3416, "label": "1,000 cc to 1,500 cc"},
+      {"max_cc_inclusive": 99999, "base_premium_inr": 7897, "label": "Exceeding 1,500 cc"}
+    ],
+    "TWO_WHEELER": [
+      {"max_cc_inclusive": 75, "base_premium_inr": 538, "label": "Not exceeding 75 cc"},
+      {"max_cc_inclusive": 150, "base_premium_inr": 714, "label": "75 cc to 150 cc"},
+      {"max_cc_inclusive": 350, "base_premium_inr": 1366, "label": "150 cc to 350 cc"},
+      {"max_cc_inclusive": 99999, "base_premium_inr": 2804, "label": "Exceeding 350 cc"}
+    ]
+  },
+  "voluntary_deductibles": {
+    "PRIVATE_CAR": [
+      {"deductible_inr": 0, "od_discount_pct": 0, "max_discount_inr": 0},
+      {"deductible_inr": 2500, "od_discount_pct": 20, "max_discount_inr": 750},
+      {"deductible_inr": 5000, "od_discount_pct": 25, "max_discount_inr": 1500},
+      {"deductible_inr": 7500, "od_discount_pct": 30, "max_discount_inr": 2000},
+      {"deductible_inr": 15000, "od_discount_pct": 35, "max_discount_inr": 2500}
+    ],
+    "TWO_WHEELER": [
+      {"deductible_inr": 0, "od_discount_pct": 0, "max_discount_inr": 0},
+      {"deductible_inr": 500, "od_discount_pct": 5, "max_discount_inr": 100},
+      {"deductible_inr": 750, "od_discount_pct": 10, "max_discount_inr": 150},
+      {"deductible_inr": 1000, "od_discount_pct": 15, "max_discount_inr": 225},
+      {"deductible_inr": 1500, "od_discount_pct": 20, "max_discount_inr": 350},
+      {"deductible_inr": 3000, "od_discount_pct": 25, "max_discount_inr": 600}
+    ]
+  },
+  "note": "Private car voluntary deductible tiers and two-wheeler lower slabs reflect standard India Motor Tariff structure; higher two-wheeler max_discount_inr values represent documented market-aligned assumptions (provenance: derived). EV vehicles are mapped to equivalent ICE CC tiers for MVP baseline TP modeling (documented assumption)."
+}

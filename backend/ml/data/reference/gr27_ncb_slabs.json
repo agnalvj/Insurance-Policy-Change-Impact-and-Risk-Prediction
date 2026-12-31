@@ -1,0 +1,23 @@
+{
+  "title": "India Motor Tariff GR-27 No Claim Bonus (NCB) Slabs",
+  "source_hierarchy_tier": 1,
+  "official_source": "India Motor Tariff (IRDAI) — General Regulation 27 (GR-27)",
+  "applies_to": ["PRIVATE_CAR", "TWO_WHEELER"],
+  "component": "Own Damage (OD) premium only (not Third-Party liability)",
+  "provenance": "public",
+  "rules": {
+    "belongs_to": "policyholder_owner",
+    "resets_on_single_od_claim": true,
+    "renewal_grace_window_days": 90,
+    "max_ncb_pct": 50
+  },
+  "slabs": [
+    {"claim_free_years": 0, "ncb_pct": 0},
+    {"claim_free_years": 1, "ncb_pct": 20},
+    {"claim_free_years": 2, "ncb_pct": 25},
+    {"claim_free_years": 3, "ncb_pct": 35},
+    {"claim_free_years": 4, "ncb_pct": 45},
+    {"claim_free_years": 5, "ncb_pct": 50}
+  ],
+  "valid_values": [0, 20, 25, 35, 45, 50]
+}

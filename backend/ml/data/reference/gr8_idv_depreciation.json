@@ -1,0 +1,20 @@
+{
+  "title": "India Motor Tariff GR-8 IDV Depreciation Schedule",
+  "source_hierarchy_tier": 1,
+  "official_source": "India Motor Tariff (IRDAI / General Insurance Council) — General Regulation 8 (GR-8)",
+  "applies_to": ["PRIVATE_CAR", "TWO_WHEELER"],
+  "note": "Vehicles up to 5 years use the official GR-8 depreciation schedule (provenance: public). Vehicles exceeding 5 years or obsolete models are determined by mutual agreement under GR-8; the post-5-year values below are documented engineering assumptions (provenance: derived).",
+  "slabs": [
+    {"min_age_years_exclusive": -0.001, "max_age_years_inclusive": 0.5, "depreciation_pct": 5, "provenance": "public", "label": "Not exceeding 6 months"},
+    {"min_age_years_exclusive": 0.5, "max_age_years_inclusive": 1.0, "depreciation_pct": 15, "provenance": "public", "label": "Exceeding 6 months to 1 year"},
+    {"min_age_years_exclusive": 1.0, "max_age_years_inclusive": 2.0, "depreciation_pct": 20, "provenance": "public", "label": "Exceeding 1 year to 2 years"},
+    {"min_age_years_exclusive": 2.0, "max_age_years_inclusive": 3.0, "depreciation_pct": 30, "provenance": "public", "label": "Exceeding 2 years to 3 years"},
+    {"min_age_years_exclusive": 3.0, "max_age_years_inclusive": 4.0, "depreciation_pct": 40, "provenance": "public", "label": "Exceeding 3 years to 4 years"},
+    {"min_age_years_exclusive": 4.0, "max_age_years_inclusive": 5.0, "depreciation_pct": 50, "provenance": "public", "label": "Exceeding 4 years to 5 years"},
+    {"min_age_years_exclusive": 5.0, "max_age_years_inclusive": 6.0, "depreciation_pct": 55, "provenance": "derived", "label": "5 to 6 years (assumption)"},
+    {"min_age_years_exclusive": 6.0, "max_age_years_inclusive": 7.0, "depreciation_pct": 60, "provenance": "derived", "label": "6 to 7 years (assumption)"},
+    {"min_age_years_exclusive": 7.0, "max_age_years_inclusive": 8.0, "depreciation_pct": 65, "provenance": "derived", "label": "7 to 8 years (assumption)"},
+    {"min_age_years_exclusive": 8.0, "max_age_years_inclusive": 10.0, "depreciation_pct": 70, "provenance": "derived", "label": "8 to 10 years (assumption)"},
+    {"min_age_years_exclusive": 10.0, "max_age_years_inclusive": 30.0, "depreciation_pct": 75, "provenance": "derived", "label": "Over 10 years (assumption)"}
+  ]
+}

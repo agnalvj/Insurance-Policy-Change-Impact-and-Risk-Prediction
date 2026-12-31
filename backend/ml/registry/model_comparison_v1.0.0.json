@@ -1,0 +1,2887 @@
+{
+  "model_version": "v1.0.0",
+  "selected_model_key": "xgboost",
+  "selected_model_name": "XGBoost",
+  "selection_criterion": "0.55 * val_pr_auc + 0.35 * val_roc_auc + 0.10 * (1 - val_brier)",
+  "split_metadata": {
+    "strategy": "policy_grouped_chronological_cohort_plus_unseen_template_holdout",
+    "excluded_pending_rows": 1950,
+    "total_matured_rows": 8153,
+    "train_fraction_policies": 0.65,
+    "val_fraction_policies": 0.15,
+    "test_fraction_policies": 0.2,
+    "splits": {
+      "train": {
+        "rows": 4768,
+        "policies": 2274,
+        "adverse_count": 1330,
+        "adverse_rate": 0.2789,
+        "policy_start_min": "2023-01-01",
+        "policy_start_max": "2024-10-30",
+        "amendment_date_min": "2023-01-12",
+        "amendment_date_max": "2025-10-26"
+      },
+      "val": {
+        "rows": 1070,
+        "policies": 525,
+        "adverse_count": 295,
+        "adverse_rate": 0.2757,
+        "policy_start_min": "2024-10-30",
+        "policy_start_max": "2025-03-15",
+        "amendment_date_min": "2024-11-13",
+        "amendment_date_max": "2026-02-23"
+      },
+      "test": {
+        "rows": 1467,
+        "policies": 700,
+        "adverse_count": 391,
+        "adverse_rate": 0.2665,
+        "policy_start_min": "2025-03-16",
+        "policy_start_max": "2025-10-02",
+        "amendment_date_min": "2025-04-07",
+        "amendment_date_max": "2026-09-25"
+      },
+      "holdout_templates": {
+        "rows": 848,
+        "policies": 395,
+        "adverse_count": 313,
+        "adverse_rate": 0.3691,
+        "policy_start_min": "2023-01-02",
+        "policy_start_max": "2025-10-01",
+        "amendment_date_min": "2023-01-31",
+        "amendment_date_max": "2026-09-01"
+      }
+    },
+    "overlap_checks": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0,
+      "main_holdout_templates": 0
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "key": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "cv_best_pr_auc": 0.4743,
+      "best_params": {
+        "C": 0.05,
+        "class_weight": null
+      },
+      "calibration": {
+        "method": "platt_sigmoid_on_val",
+        "applied": true,
+        "val_brier_before": 0.18625,
+        "val_brier_after": 0.1847,
+        "selected_val_brier": 0.1847
+      },
+      "recommended_thresholds": {
+        "low_max": 0.19,
+        "medium_max": 0.37,
+        "binary_operating_threshold": 0.19,
+        "target_min_recall": 0.85,
+        "val_tier_distribution": {
+          "LOW": {
+            "count": 305,
+            "volume_share": 0.285,
+            "adverse_count": 41,
+            "observed_adverse_rate": 0.1344
+          },
+          "MEDIUM": {
+            "count": 556,
+            "volume_share": 0.5196,
+            "adverse_count": 152,
+            "observed_adverse_rate": 0.2734
+          },
+          "HIGH": {
+            "count": 209,
+            "volume_share": 0.1953,
+            "adverse_count": 102,
+            "observed_adverse_rate": 0.488
+          }
+        }
+      },
+      "val_composite_score": 0.55585,
+      "validation": {
+        "overall": {
+          "n_samples": 1070,
+          "n_positive": 295,
+          "positive_rate": 0.2757,
+          "threshold": 0.19,
+          "precision": 0.332,
+          "recall": 0.861,
+          "f1": 0.4792,
+          "roc_auc": 0.668,
+          "pr_auc": 0.4373,
+          "fnr": 0.139,
+          "fpr": 0.6594,
+          "flagged_rate": 0.715,
+          "brier_score": 0.1847,
+          "ece": 0.015,
+          "confusion_matrix": {
+            "tn": 264,
+            "fp": 511,
+            "fn": 41,
+            "tp": 254
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 456,
+            "n_positive": 139,
+            "positive_rate": 0.3048,
+            "threshold": 0.19,
+            "precision": 0.3552,
+            "recall": 0.8561,
+            "f1": 0.5021,
+            "roc_auc": 0.648,
+            "pr_auc": 0.445,
+            "fnr": 0.1439,
+            "fpr": 0.6814,
+            "flagged_rate": 0.7346,
+            "brier_score": 0.2,
+            "ece": 0.037,
+            "confusion_matrix": {
+              "tn": 101,
+              "fp": 216,
+              "fn": 20,
+              "tp": 119
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 614,
+            "n_positive": 156,
+            "positive_rate": 0.2541,
+            "threshold": 0.19,
+            "precision": 0.314,
+            "recall": 0.8654,
+            "f1": 0.4608,
+            "roc_auc": 0.6784,
+            "pr_auc": 0.434,
+            "fnr": 0.1346,
+            "fpr": 0.6441,
+            "flagged_rate": 0.7003,
+            "brier_score": 0.1733,
+            "ece": 0.0266,
+            "confusion_matrix": {
+              "tn": 163,
+              "fp": 295,
+              "fn": 21,
+              "tp": 135
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 277,
+            "n_positive": 71,
+            "positive_rate": 0.2563,
+            "threshold": 0.19,
+            "precision": 0.3022,
+            "recall": 0.7746,
+            "f1": 0.4348,
+            "roc_auc": 0.6673,
+            "pr_auc": 0.4377,
+            "fnr": 0.2254,
+            "fpr": 0.6165,
+            "flagged_rate": 0.657,
+            "brier_score": 0.1767,
+            "ece": 0.0451,
+            "confusion_matrix": {
+              "tn": 79,
+              "fp": 127,
+              "fn": 16,
+              "tp": 55
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 312,
+            "n_positive": 72,
+            "positive_rate": 0.2308,
+            "threshold": 0.19,
+            "precision": 0.274,
+            "recall": 0.8333,
+            "f1": 0.4124,
+            "roc_auc": 0.6495,
+            "pr_auc": 0.4002,
+            "fnr": 0.1667,
+            "fpr": 0.6625,
+            "flagged_rate": 0.7019,
+            "brier_score": 0.168,
+            "ece": 0.0513,
+            "confusion_matrix": {
+              "tn": 81,
+              "fp": 159,
+              "fn": 12,
+              "tp": 60
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 240,
+            "n_positive": 66,
+            "positive_rate": 0.275,
+            "threshold": 0.19,
+            "precision": 0.3146,
+            "recall": 0.8485,
+            "f1": 0.459,
+            "roc_auc": 0.6137,
+            "pr_auc": 0.3973,
+            "fnr": 0.1515,
+            "fpr": 0.7011,
+            "flagged_rate": 0.7417,
+            "brier_score": 0.1922,
+            "ece": 0.047,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 122,
+              "fn": 10,
+              "tp": 56
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 241,
+            "n_positive": 86,
+            "positive_rate": 0.3568,
+            "threshold": 0.19,
+            "precision": 0.4462,
+            "recall": 0.9651,
+            "f1": 0.6103,
+            "roc_auc": 0.7058,
+            "pr_auc": 0.5311,
+            "fnr": 0.0349,
+            "fpr": 0.6645,
+            "flagged_rate": 0.7718,
+            "brier_score": 0.208,
+            "ece": 0.0752,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 103,
+              "fn": 3,
+              "tp": 83
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6137,
+        "worst_subgroup_fnr": 0.2254,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 305,
+            "volume_share": 0.285,
+            "adverse_count": 41,
+            "observed_adverse_rate": 0.1344
+          },
+          "MEDIUM": {
+            "count": 556,
+            "volume_share": 0.5196,
+            "adverse_count": 152,
+            "observed_adverse_rate": 0.2734
+          },
+          "HIGH": {
+            "count": 209,
+            "volume_share": 0.1953,
+            "adverse_count": 102,
+            "observed_adverse_rate": 0.488
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "n_samples": 1467,
+          "n_positive": 391,
+          "positive_rate": 0.2665,
+          "threshold": 0.19,
+          "precision": 0.3263,
+          "recall": 0.8696,
+          "f1": 0.4745,
+          "roc_auc": 0.6909,
+          "pr_auc": 0.4456,
+          "fnr": 0.1304,
+          "fpr": 0.6524,
+          "flagged_rate": 0.7103,
+          "brier_score": 0.1782,
+          "ece": 0.0267,
+          "confusion_matrix": {
+            "tn": 374,
+            "fp": 702,
+            "fn": 51,
+            "tp": 340
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 641,
+            "n_positive": 173,
+            "positive_rate": 0.2699,
+            "threshold": 0.19,
+            "precision": 0.3272,
+            "recall": 0.9191,
+            "f1": 0.4825,
+            "roc_auc": 0.721,
+            "pr_auc": 0.4883,
+            "fnr": 0.0809,
+            "fpr": 0.6987,
+            "flagged_rate": 0.7582,
+            "brier_score": 0.1743,
+            "ece": 0.0301,
+            "confusion_matrix": {
+              "tn": 141,
+              "fp": 327,
+              "fn": 14,
+              "tp": 159
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 826,
+            "n_positive": 218,
+            "positive_rate": 0.2639,
+            "threshold": 0.19,
+            "precision": 0.3255,
+            "recall": 0.8303,
+            "f1": 0.4677,
+            "roc_auc": 0.6689,
+            "pr_auc": 0.4109,
+            "fnr": 0.1697,
+            "fpr": 0.6168,
+            "flagged_rate": 0.6731,
+            "brier_score": 0.1812,
+            "ece": 0.0323,
+            "confusion_matrix": {
+              "tn": 233,
+              "fp": 375,
+              "fn": 37,
+              "tp": 181
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 396,
+            "n_positive": 94,
+            "positive_rate": 0.2374,
+            "threshold": 0.19,
+            "precision": 0.2966,
+            "recall": 0.8298,
+            "f1": 0.437,
+            "roc_auc": 0.6693,
+            "pr_auc": 0.3907,
+            "fnr": 0.1702,
+            "fpr": 0.6126,
+            "flagged_rate": 0.6641,
+            "brier_score": 0.1691,
+            "ece": 0.0308,
+            "confusion_matrix": {
+              "tn": 117,
+              "fp": 185,
+              "fn": 16,
+              "tp": 78
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 475,
+            "n_positive": 115,
+            "positive_rate": 0.2421,
+            "threshold": 0.19,
+            "precision": 0.2762,
+            "recall": 0.8261,
+            "f1": 0.4139,
+            "roc_auc": 0.6364,
+            "pr_auc": 0.3438,
+            "fnr": 0.1739,
+            "fpr": 0.6917,
+            "flagged_rate": 0.7242,
+            "brier_score": 0.1769,
+            "ece": 0.0229,
+            "confusion_matrix": {
+              "tn": 111,
+              "fp": 249,
+              "fn": 20,
+              "tp": 95
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 308,
+            "n_positive": 82,
+            "positive_rate": 0.2662,
+            "threshold": 0.19,
+            "precision": 0.3318,
+            "recall": 0.878,
+            "f1": 0.4816,
+            "roc_auc": 0.6816,
+            "pr_auc": 0.4253,
+            "fnr": 0.122,
+            "fpr": 0.6416,
+            "flagged_rate": 0.7045,
+            "brier_score": 0.1812,
+            "ece": 0.0542,
+            "confusion_matrix": {
+              "tn": 81,
+              "fp": 145,
+              "fn": 10,
+              "tp": 72
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 288,
+            "n_positive": 100,
+            "positive_rate": 0.3472,
+            "threshold": 0.19,
+            "precision": 0.4358,
+            "recall": 0.95,
+            "f1": 0.5975,
+            "roc_auc": 0.7657,
+            "pr_auc": 0.6064,
+            "fnr": 0.05,
+            "fpr": 0.6543,
+            "flagged_rate": 0.7569,
+            "brier_score": 0.1895,
+            "ece": 0.0721,
+            "confusion_matrix": {
+              "tn": 65,
+              "fp": 123,
+              "fn": 5,
+              "tp": 95
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6364,
+        "worst_subgroup_fnr": 0.1739,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 425,
+            "volume_share": 0.2897,
+            "adverse_count": 51,
+            "observed_adverse_rate": 0.12
+          },
+          "MEDIUM": {
+            "count": 742,
+            "volume_share": 0.5058,
+            "adverse_count": 197,
+            "observed_adverse_rate": 0.2655
+          },
+          "HIGH": {
+            "count": 300,
+            "volume_share": 0.2045,
+            "adverse_count": 143,
+            "observed_adverse_rate": 0.4767
+          }
+        }
+      },
+      "holdout_templates": {
+        "overall": {
+          "n_samples": 848,
+          "n_positive": 313,
+          "positive_rate": 0.3691,
+          "threshold": 0.19,
+          "precision": 0.4358,
+          "recall": 0.8786,
+          "f1": 0.5826,
+          "roc_auc": 0.6902,
+          "pr_auc": 0.5476,
+          "fnr": 0.1214,
+          "fpr": 0.6654,
+          "flagged_rate": 0.7441,
+          "brier_score": 0.2098,
+          "ece": 0.0331,
+          "confusion_matrix": {
+            "tn": 179,
+            "fp": 356,
+            "fn": 38,
+            "tp": 275
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 371,
+            "n_positive": 143,
+            "positive_rate": 0.3854,
+            "threshold": 0.19,
+            "precision": 0.4394,
+            "recall": 0.8881,
+            "f1": 0.588,
+            "roc_auc": 0.6791,
+            "pr_auc": 0.562,
+            "fnr": 0.1119,
+            "fpr": 0.7105,
+            "flagged_rate": 0.779,
+            "brier_score": 0.2162,
+            "ece": 0.0473,
+            "confusion_matrix": {
+              "tn": 66,
+              "fp": 162,
+              "fn": 16,
+              "tp": 127
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 477,
+            "n_positive": 170,
+            "positive_rate": 0.3564,
+            "threshold": 0.19,
+            "precision": 0.4327,
+            "recall": 0.8706,
+            "f1": 0.5781,
+            "roc_auc": 0.6977,
+            "pr_auc": 0.5407,
+            "fnr": 0.1294,
+            "fpr": 0.6319,
+            "flagged_rate": 0.717,
+            "brier_score": 0.2049,
+            "ece": 0.0334,
+            "confusion_matrix": {
+              "tn": 113,
+              "fp": 194,
+              "fn": 22,
+              "tp": 148
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 227,
+            "n_positive": 86,
+            "positive_rate": 0.3789,
+            "threshold": 0.19,
+            "precision": 0.4294,
+            "recall": 0.8488,
+            "f1": 0.5703,
+            "roc_auc": 0.6188,
+            "pr_auc": 0.4961,
+            "fnr": 0.1512,
+            "fpr": 0.6879,
+            "flagged_rate": 0.7489,
+            "brier_score": 0.2296,
+            "ece": 0.0682,
+            "confusion_matrix": {
+              "tn": 44,
+              "fp": 97,
+              "fn": 13,
+              "tp": 73
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 245,
+            "n_positive": 73,
+            "positive_rate": 0.298,
+            "threshold": 0.19,
+            "precision": 0.3576,
+            "recall": 0.8082,
+            "f1": 0.4958,
+            "roc_auc": 0.6833,
+            "pr_auc": 0.4786,
+            "fnr": 0.1918,
+            "fpr": 0.6163,
+            "flagged_rate": 0.6735,
+            "brier_score": 0.1893,
+            "ece": 0.0248,
+            "confusion_matrix": {
+              "tn": 66,
+              "fp": 106,
+              "fn": 14,
+              "tp": 59
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 203,
+            "n_positive": 79,
+            "positive_rate": 0.3892,
+            "threshold": 0.19,
+            "precision": 0.4601,
+            "recall": 0.9494,
+            "f1": 0.6198,
+            "roc_auc": 0.6959,
+            "pr_auc": 0.5478,
+            "fnr": 0.0506,
+            "fpr": 0.7097,
+            "flagged_rate": 0.803,
+            "brier_score": 0.2124,
+            "ece": 0.0903,
+            "confusion_matrix": {
+              "tn": 36,
+              "fp": 88,
+              "fn": 4,
+              "tp": 75
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 173,
+            "n_positive": 75,
+            "positive_rate": 0.4335,
+            "threshold": 0.19,
+            "precision": 0.5113,
+            "recall": 0.9067,
+            "f1": 0.6538,
+            "roc_auc": 0.7332,
+            "pr_auc": 0.6752,
+            "fnr": 0.0933,
+            "fpr": 0.6633,
+            "flagged_rate": 0.7688,
+            "brier_score": 0.21,
+            "ece": 0.0646,
+            "confusion_matrix": {
+              "tn": 33,
+              "fp": 65,
+              "fn": 7,
+              "tp": 68
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6188,
+        "worst_subgroup_fnr": 0.1918,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 217,
+            "volume_share": 0.2559,
+            "adverse_count": 38,
+            "observed_adverse_rate": 0.1751
+          },
+          "MEDIUM": {
+            "count": 275,
+            "volume_share": 0.3243,
+            "adverse_count": 90,
+            "observed_adverse_rate": 0.3273
+          },
+          "HIGH": {
+            "count": 356,
+            "volume_share": 0.4198,
+            "adverse_count": 185,
+            "observed_adverse_rate": 0.5197
+          }
+        }
+      },
+      "val_threshold_sweep": [
+        {
+          "threshold": 0.1,
+          "precision": 0.276,
+          "recall": 1.0,
+          "f1": 0.4326,
+          "fnr": 0.0,
+          "fpr": 0.9987,
+          "flagged_rate": 0.9991
+        },
+        {
+          "threshold": 0.125,
+          "precision": 0.2808,
+          "recall": 0.9898,
+          "f1": 0.4375,
+          "fnr": 0.0102,
+          "fpr": 0.9652,
+          "flagged_rate": 0.972
+        },
+        {
+          "threshold": 0.15,
+          "precision": 0.2988,
+          "recall": 0.9593,
+          "f1": 0.4557,
+          "fnr": 0.0407,
+          "fpr": 0.8568,
+          "flagged_rate": 0.885
+        },
+        {
+          "threshold": 0.175,
+          "precision": 0.3231,
+          "recall": 0.8949,
+          "f1": 0.4748,
+          "fnr": 0.1051,
+          "fpr": 0.7135,
+          "flagged_rate": 0.7636
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.331,
+          "recall": 0.8034,
+          "f1": 0.4688,
+          "fnr": 0.1966,
+          "fpr": 0.6181,
+          "flagged_rate": 0.6692
+        },
+        {
+          "threshold": 0.225,
+          "precision": 0.3496,
+          "recall": 0.7288,
+          "f1": 0.4725,
+          "fnr": 0.2712,
+          "fpr": 0.5161,
+          "flagged_rate": 0.5748
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.3642,
+          "recall": 0.6542,
+          "f1": 0.4679,
+          "fnr": 0.3458,
+          "fpr": 0.4348,
+          "flagged_rate": 0.4953
+        },
+        {
+          "threshold": 0.275,
+          "precision": 0.3869,
+          "recall": 0.5797,
+          "f1": 0.464,
+          "fnr": 0.4203,
+          "fpr": 0.3497,
+          "flagged_rate": 0.4131
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.4133,
+          "recall": 0.5254,
+          "f1": 0.4627,
+          "fnr": 0.4746,
+          "fpr": 0.2839,
+          "flagged_rate": 0.3505
+        },
+        {
+          "threshold": 0.325,
+          "precision": 0.4397,
+          "recall": 0.4576,
+          "f1": 0.4485,
+          "fnr": 0.5424,
+          "fpr": 0.2219,
+          "flagged_rate": 0.2869
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.4779,
+          "recall": 0.4034,
+          "f1": 0.4375,
+          "fnr": 0.5966,
+          "fpr": 0.1677,
+          "flagged_rate": 0.2327
+        },
+        {
+          "threshold": 0.375,
+          "precision": 0.5,
+          "recall": 0.339,
+          "f1": 0.404,
+          "fnr": 0.661,
+          "fpr": 0.129,
+          "flagged_rate": 0.1869
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.5256,
+          "recall": 0.278,
+          "f1": 0.3636,
+          "fnr": 0.722,
+          "fpr": 0.0955,
+          "flagged_rate": 0.1458
+        },
+        {
+          "threshold": 0.425,
+          "precision": 0.5512,
+          "recall": 0.2373,
+          "f1": 0.3318,
+          "fnr": 0.7627,
+          "fpr": 0.0735,
+          "flagged_rate": 0.1187
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.5283,
+          "recall": 0.1898,
+          "f1": 0.2793,
+          "fnr": 0.8102,
+          "fpr": 0.0645,
+          "flagged_rate": 0.0991
+        },
+        {
+          "threshold": 0.475,
+          "precision": 0.5632,
+          "recall": 0.1661,
+          "f1": 0.2565,
+          "fnr": 0.8339,
+          "fpr": 0.049,
+          "flagged_rate": 0.0813
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5556,
+          "recall": 0.1356,
+          "f1": 0.218,
+          "fnr": 0.8644,
+          "fpr": 0.0413,
+          "flagged_rate": 0.0673
+        },
+        {
+          "threshold": 0.525,
+          "precision": 0.6296,
+          "recall": 0.1153,
+          "f1": 0.1948,
+          "fnr": 0.8847,
+          "fpr": 0.0258,
+          "flagged_rate": 0.0505
+        },
+        {
+          "threshold": 0.55,
+          "precision": 0.619,
+          "recall": 0.0881,
+          "f1": 0.1543,
+          "fnr": 0.9119,
+          "fpr": 0.0206,
+          "flagged_rate": 0.0393
+        },
+        {
+          "threshold": 0.575,
+          "precision": 0.6,
+          "recall": 0.061,
+          "f1": 0.1108,
+          "fnr": 0.939,
+          "fpr": 0.0155,
+          "flagged_rate": 0.028
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.6364,
+          "recall": 0.0475,
+          "f1": 0.0883,
+          "fnr": 0.9525,
+          "fpr": 0.0103,
+          "flagged_rate": 0.0206
+        },
+        {
+          "threshold": 0.625,
+          "precision": 0.6,
+          "recall": 0.0305,
+          "f1": 0.0581,
+          "fnr": 0.9695,
+          "fpr": 0.0077,
+          "flagged_rate": 0.014
+        },
+        {
+          "threshold": 0.65,
+          "precision": 0.5556,
+          "recall": 0.0169,
+          "f1": 0.0329,
+          "fnr": 0.9831,
+          "fpr": 0.0052,
+          "flagged_rate": 0.0084
+        },
+        {
+          "threshold": 0.675,
+          "precision": 0.4286,
+          "recall": 0.0102,
+          "f1": 0.0199,
+          "fnr": 0.9898,
+          "fpr": 0.0052,
+          "flagged_rate": 0.0065
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0039,
+          "flagged_rate": 0.0028
+        },
+        {
+          "threshold": 0.725,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.775,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        }
+      ]
+    },
+    "random_forest": {
+      "key": "random_forest",
+      "display_name": "Random Forest",
+      "cv_best_pr_auc": 0.4678,
+      "best_params": {
+        "class_weight": null,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "n_estimators": 400
+      },
+      "calibration": {
+        "method": "uncalibrated_raw_better_brier",
+        "applied": false,
+        "val_brier_before": 0.18403,
+        "val_brier_after": 0.18404,
+        "selected_val_brier": 0.18403
+      },
+      "recommended_thresholds": {
+        "low_max": 0.16,
+        "medium_max": 0.39,
+        "binary_operating_threshold": 0.16,
+        "target_min_recall": 0.85,
+        "val_tier_distribution": {
+          "LOW": {
+            "count": 276,
+            "volume_share": 0.2579,
+            "adverse_count": 39,
+            "observed_adverse_rate": 0.1413
+          },
+          "MEDIUM": {
+            "count": 572,
+            "volume_share": 0.5346,
+            "adverse_count": 149,
+            "observed_adverse_rate": 0.2605
+          },
+          "HIGH": {
+            "count": 222,
+            "volume_share": 0.2075,
+            "adverse_count": 107,
+            "observed_adverse_rate": 0.482
+          }
+        }
+      },
+      "val_composite_score": 0.557,
+      "validation": {
+        "overall": {
+          "n_samples": 1070,
+          "n_positive": 295,
+          "positive_rate": 0.2757,
+          "threshold": 0.16,
+          "precision": 0.3224,
+          "recall": 0.8678,
+          "f1": 0.4702,
+          "roc_auc": 0.6799,
+          "pr_auc": 0.4317,
+          "fnr": 0.1322,
+          "fpr": 0.6942,
+          "flagged_rate": 0.7421,
+          "brier_score": 0.184,
+          "ece": 0.031,
+          "confusion_matrix": {
+            "tn": 237,
+            "fp": 538,
+            "fn": 39,
+            "tp": 256
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 456,
+            "n_positive": 139,
+            "positive_rate": 0.3048,
+            "threshold": 0.16,
+            "precision": 0.3424,
+            "recall": 0.9065,
+            "f1": 0.497,
+            "roc_auc": 0.6662,
+            "pr_auc": 0.45,
+            "fnr": 0.0935,
+            "fpr": 0.7634,
+            "flagged_rate": 0.807,
+            "brier_score": 0.1975,
+            "ece": 0.0451,
+            "confusion_matrix": {
+              "tn": 75,
+              "fp": 242,
+              "fn": 13,
+              "tp": 126
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 614,
+            "n_positive": 156,
+            "positive_rate": 0.2541,
+            "threshold": 0.16,
+            "precision": 0.3052,
+            "recall": 0.8333,
+            "f1": 0.4467,
+            "roc_auc": 0.6849,
+            "pr_auc": 0.4161,
+            "fnr": 0.1667,
+            "fpr": 0.6463,
+            "flagged_rate": 0.6938,
+            "brier_score": 0.174,
+            "ece": 0.0283,
+            "confusion_matrix": {
+              "tn": 162,
+              "fp": 296,
+              "fn": 26,
+              "tp": 130
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 277,
+            "n_positive": 71,
+            "positive_rate": 0.2563,
+            "threshold": 0.16,
+            "precision": 0.3103,
+            "recall": 0.8873,
+            "f1": 0.4599,
+            "roc_auc": 0.6814,
+            "pr_auc": 0.4303,
+            "fnr": 0.1127,
+            "fpr": 0.6796,
+            "flagged_rate": 0.7329,
+            "brier_score": 0.1768,
+            "ece": 0.0669,
+            "confusion_matrix": {
+              "tn": 66,
+              "fp": 140,
+              "fn": 8,
+              "tp": 63
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 312,
+            "n_positive": 72,
+            "positive_rate": 0.2308,
+            "threshold": 0.16,
+            "precision": 0.2586,
+            "recall": 0.8333,
+            "f1": 0.3947,
+            "roc_auc": 0.6789,
+            "pr_auc": 0.425,
+            "fnr": 0.1667,
+            "fpr": 0.7167,
+            "flagged_rate": 0.7436,
+            "brier_score": 0.1653,
+            "ece": 0.0793,
+            "confusion_matrix": {
+              "tn": 68,
+              "fp": 172,
+              "fn": 12,
+              "tp": 60
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 240,
+            "n_positive": 66,
+            "positive_rate": 0.275,
+            "threshold": 0.16,
+            "precision": 0.3,
+            "recall": 0.8182,
+            "f1": 0.439,
+            "roc_auc": 0.6203,
+            "pr_auc": 0.3981,
+            "fnr": 0.1818,
+            "fpr": 0.7241,
+            "flagged_rate": 0.75,
+            "brier_score": 0.1932,
+            "ece": 0.0517,
+            "confusion_matrix": {
+              "tn": 48,
+              "fp": 126,
+              "fn": 12,
+              "tp": 54
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 241,
+            "n_positive": 86,
+            "positive_rate": 0.3568,
+            "threshold": 0.16,
+            "precision": 0.4413,
+            "recall": 0.9186,
+            "f1": 0.5962,
+            "roc_auc": 0.698,
+            "pr_auc": 0.501,
+            "fnr": 0.0814,
+            "fpr": 0.6452,
+            "flagged_rate": 0.7427,
+            "brier_score": 0.2075,
+            "ece": 0.0769,
+            "confusion_matrix": {
+              "tn": 55,
+              "fp": 100,
+              "fn": 7,
+              "tp": 79
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6203,
+        "worst_subgroup_fnr": 0.1818,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 276,
+            "volume_share": 0.2579,
+            "adverse_count": 39,
+            "observed_adverse_rate": 0.1413
+          },
+          "MEDIUM": {
+            "count": 572,
+            "volume_share": 0.5346,
+            "adverse_count": 149,
+            "observed_adverse_rate": 0.2605
+          },
+          "HIGH": {
+            "count": 222,
+            "volume_share": 0.2075,
+            "adverse_count": 107,
+            "observed_adverse_rate": 0.482
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "n_samples": 1467,
+          "n_positive": 391,
+          "positive_rate": 0.2665,
+          "threshold": 0.16,
+          "precision": 0.3114,
+          "recall": 0.8977,
+          "f1": 0.4625,
+          "roc_auc": 0.6952,
+          "pr_auc": 0.4325,
+          "fnr": 0.1023,
+          "fpr": 0.7212,
+          "flagged_rate": 0.7682,
+          "brier_score": 0.1782,
+          "ece": 0.0177,
+          "confusion_matrix": {
+            "tn": 300,
+            "fp": 776,
+            "fn": 40,
+            "tp": 351
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 641,
+            "n_positive": 173,
+            "positive_rate": 0.2699,
+            "threshold": 0.16,
+            "precision": 0.3099,
+            "recall": 0.9422,
+            "f1": 0.4664,
+            "roc_auc": 0.7277,
+            "pr_auc": 0.4732,
+            "fnr": 0.0578,
+            "fpr": 0.7756,
+            "flagged_rate": 0.8206,
+            "brier_score": 0.174,
+            "ece": 0.0499,
+            "confusion_matrix": {
+              "tn": 105,
+              "fp": 363,
+              "fn": 10,
+              "tp": 163
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 826,
+            "n_positive": 218,
+            "positive_rate": 0.2639,
+            "threshold": 0.16,
+            "precision": 0.3128,
+            "recall": 0.8624,
+            "f1": 0.4591,
+            "roc_auc": 0.672,
+            "pr_auc": 0.4064,
+            "fnr": 0.1376,
+            "fpr": 0.6793,
+            "flagged_rate": 0.7276,
+            "brier_score": 0.1814,
+            "ece": 0.0098,
+            "confusion_matrix": {
+              "tn": 195,
+              "fp": 413,
+              "fn": 30,
+              "tp": 188
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 396,
+            "n_positive": 94,
+            "positive_rate": 0.2374,
+            "threshold": 0.16,
+            "precision": 0.273,
+            "recall": 0.883,
+            "f1": 0.4171,
+            "roc_auc": 0.6801,
+            "pr_auc": 0.3882,
+            "fnr": 0.117,
+            "fpr": 0.7318,
+            "flagged_rate": 0.7677,
+            "brier_score": 0.1686,
+            "ece": 0.041,
+            "confusion_matrix": {
+              "tn": 81,
+              "fp": 221,
+              "fn": 11,
+              "tp": 83
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 475,
+            "n_positive": 115,
+            "positive_rate": 0.2421,
+            "threshold": 0.16,
+            "precision": 0.2747,
+            "recall": 0.8696,
+            "f1": 0.4175,
+            "roc_auc": 0.6394,
+            "pr_auc": 0.3294,
+            "fnr": 0.1304,
+            "fpr": 0.7333,
+            "flagged_rate": 0.7663,
+            "brier_score": 0.1792,
+            "ece": 0.0361,
+            "confusion_matrix": {
+              "tn": 96,
+              "fp": 264,
+              "fn": 15,
+              "tp": 100
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 308,
+            "n_positive": 82,
+            "positive_rate": 0.2662,
+            "threshold": 0.16,
+            "precision": 0.3083,
+            "recall": 0.9024,
+            "f1": 0.4596,
+            "roc_auc": 0.6973,
+            "pr_auc": 0.461,
+            "fnr": 0.0976,
+            "fpr": 0.7345,
+            "flagged_rate": 0.7792,
+            "brier_score": 0.1769,
+            "ece": 0.0176,
+            "confusion_matrix": {
+              "tn": 60,
+              "fp": 166,
+              "fn": 8,
+              "tp": 74
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 288,
+            "n_positive": 100,
+            "positive_rate": 0.3472,
+            "threshold": 0.16,
+            "precision": 0.4292,
+            "recall": 0.94,
+            "f1": 0.5893,
+            "roc_auc": 0.7526,
+            "pr_auc": 0.6167,
+            "fnr": 0.06,
+            "fpr": 0.6649,
+            "flagged_rate": 0.7604,
+            "brier_score": 0.1909,
+            "ece": 0.0579,
+            "confusion_matrix": {
+              "tn": 63,
+              "fp": 125,
+              "fn": 6,
+              "tp": 94
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6394,
+        "worst_subgroup_fnr": 0.1376,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 340,
+            "volume_share": 0.2318,
+            "adverse_count": 40,
+            "observed_adverse_rate": 0.1176
+          },
+          "MEDIUM": {
+            "count": 817,
+            "volume_share": 0.5569,
+            "adverse_count": 204,
+            "observed_adverse_rate": 0.2497
+          },
+          "HIGH": {
+            "count": 310,
+            "volume_share": 0.2113,
+            "adverse_count": 147,
+            "observed_adverse_rate": 0.4742
+          }
+        }
+      },
+      "holdout_templates": {
+        "overall": {
+          "n_samples": 848,
+          "n_positive": 313,
+          "positive_rate": 0.3691,
+          "threshold": 0.16,
+          "precision": 0.4275,
+          "recall": 0.9137,
+          "f1": 0.5825,
+          "roc_auc": 0.6993,
+          "pr_auc": 0.5398,
+          "fnr": 0.0863,
+          "fpr": 0.7159,
+          "flagged_rate": 0.7889,
+          "brier_score": 0.2118,
+          "ece": 0.0668,
+          "confusion_matrix": {
+            "tn": 152,
+            "fp": 383,
+            "fn": 27,
+            "tp": 286
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 371,
+            "n_positive": 143,
+            "positive_rate": 0.3854,
+            "threshold": 0.16,
+            "precision": 0.4249,
+            "recall": 0.9301,
+            "f1": 0.5833,
+            "roc_auc": 0.6926,
+            "pr_auc": 0.5539,
+            "fnr": 0.0699,
+            "fpr": 0.7895,
+            "flagged_rate": 0.8437,
+            "brier_score": 0.216,
+            "ece": 0.0684,
+            "confusion_matrix": {
+              "tn": 48,
+              "fp": 180,
+              "fn": 10,
+              "tp": 133
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 477,
+            "n_positive": 170,
+            "positive_rate": 0.3564,
+            "threshold": 0.16,
+            "precision": 0.4298,
+            "recall": 0.9,
+            "f1": 0.5817,
+            "roc_auc": 0.7022,
+            "pr_auc": 0.5314,
+            "fnr": 0.1,
+            "fpr": 0.6612,
+            "flagged_rate": 0.7463,
+            "brier_score": 0.2086,
+            "ece": 0.0655,
+            "confusion_matrix": {
+              "tn": 104,
+              "fp": 203,
+              "fn": 17,
+              "tp": 153
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 227,
+            "n_positive": 86,
+            "positive_rate": 0.3789,
+            "threshold": 0.16,
+            "precision": 0.4124,
+            "recall": 0.8488,
+            "f1": 0.5551,
+            "roc_auc": 0.6123,
+            "pr_auc": 0.4792,
+            "fnr": 0.1512,
+            "fpr": 0.7376,
+            "flagged_rate": 0.7797,
+            "brier_score": 0.2347,
+            "ece": 0.0819,
+            "confusion_matrix": {
+              "tn": 37,
+              "fp": 104,
+              "fn": 13,
+              "tp": 73
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 245,
+            "n_positive": 73,
+            "positive_rate": 0.298,
+            "threshold": 0.16,
+            "precision": 0.3455,
+            "recall": 0.9041,
+            "f1": 0.5,
+            "roc_auc": 0.6834,
+            "pr_auc": 0.4443,
+            "fnr": 0.0959,
+            "fpr": 0.7267,
+            "flagged_rate": 0.7796,
+            "brier_score": 0.1923,
+            "ece": 0.0246,
+            "confusion_matrix": {
+              "tn": 47,
+              "fp": 125,
+              "fn": 7,
+              "tp": 66
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 203,
+            "n_positive": 79,
+            "positive_rate": 0.3892,
+            "threshold": 0.16,
+            "precision": 0.4671,
+            "recall": 0.9873,
+            "f1": 0.6341,
+            "roc_auc": 0.7428,
+            "pr_auc": 0.6034,
+            "fnr": 0.0127,
+            "fpr": 0.7177,
+            "flagged_rate": 0.8227,
+            "brier_score": 0.2062,
+            "ece": 0.1176,
+            "confusion_matrix": {
+              "tn": 35,
+              "fp": 89,
+              "fn": 1,
+              "tp": 78
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 173,
+            "n_positive": 75,
+            "positive_rate": 0.4335,
+            "threshold": 0.16,
+            "precision": 0.5149,
+            "recall": 0.92,
+            "f1": 0.6603,
+            "roc_auc": 0.748,
+            "pr_auc": 0.6422,
+            "fnr": 0.08,
+            "fpr": 0.6633,
+            "flagged_rate": 0.7746,
+            "brier_score": 0.2159,
+            "ece": 0.1073,
+            "confusion_matrix": {
+              "tn": 33,
+              "fp": 65,
+              "fn": 6,
+              "tp": 69
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6123,
+        "worst_subgroup_fnr": 0.1512,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 179,
+            "volume_share": 0.2111,
+            "adverse_count": 27,
+            "observed_adverse_rate": 0.1508
+          },
+          "MEDIUM": {
+            "count": 405,
+            "volume_share": 0.4776,
+            "adverse_count": 139,
+            "observed_adverse_rate": 0.3432
+          },
+          "HIGH": {
+            "count": 264,
+            "volume_share": 0.3113,
+            "adverse_count": 147,
+            "observed_adverse_rate": 0.5568
+          }
+        }
+      },
+      "val_threshold_sweep": [
+        {
+          "threshold": 0.1,
+          "precision": 0.2757,
+          "recall": 1.0,
+          "f1": 0.4322,
+          "fnr": 0.0,
+          "fpr": 1.0,
+          "flagged_rate": 1.0
+        },
+        {
+          "threshold": 0.125,
+          "precision": 0.2807,
+          "recall": 0.9932,
+          "f1": 0.4376,
+          "fnr": 0.0068,
+          "fpr": 0.969,
+          "flagged_rate": 0.9757
+        },
+        {
+          "threshold": 0.15,
+          "precision": 0.3173,
+          "recall": 0.9153,
+          "f1": 0.4712,
+          "fnr": 0.0847,
+          "fpr": 0.7497,
+          "flagged_rate": 0.7953
+        },
+        {
+          "threshold": 0.175,
+          "precision": 0.337,
+          "recall": 0.8271,
+          "f1": 0.4789,
+          "fnr": 0.1729,
+          "fpr": 0.6194,
+          "flagged_rate": 0.6766
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.3454,
+          "recall": 0.7458,
+          "f1": 0.4721,
+          "fnr": 0.2542,
+          "fpr": 0.5381,
+          "flagged_rate": 0.5953
+        },
+        {
+          "threshold": 0.225,
+          "precision": 0.361,
+          "recall": 0.722,
+          "f1": 0.4814,
+          "fnr": 0.278,
+          "fpr": 0.4865,
+          "flagged_rate": 0.5514
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.3723,
+          "recall": 0.6915,
+          "f1": 0.484,
+          "fnr": 0.3085,
+          "fpr": 0.4439,
+          "flagged_rate": 0.5121
+        },
+        {
+          "threshold": 0.275,
+          "precision": 0.3892,
+          "recall": 0.661,
+          "f1": 0.4899,
+          "fnr": 0.339,
+          "fpr": 0.3948,
+          "flagged_rate": 0.4682
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.4156,
+          "recall": 0.6339,
+          "f1": 0.502,
+          "fnr": 0.3661,
+          "fpr": 0.3394,
+          "flagged_rate": 0.4206
+        },
+        {
+          "threshold": 0.325,
+          "precision": 0.4388,
+          "recall": 0.5831,
+          "f1": 0.5007,
+          "fnr": 0.4169,
+          "fpr": 0.2839,
+          "flagged_rate": 0.3664
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.4377,
+          "recall": 0.4881,
+          "f1": 0.4615,
+          "fnr": 0.5119,
+          "fpr": 0.2387,
+          "flagged_rate": 0.3075
+        },
+        {
+          "threshold": 0.375,
+          "precision": 0.4569,
+          "recall": 0.4136,
+          "f1": 0.4342,
+          "fnr": 0.5864,
+          "fpr": 0.1871,
+          "flagged_rate": 0.2495
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.4802,
+          "recall": 0.3288,
+          "f1": 0.3903,
+          "fnr": 0.6712,
+          "fpr": 0.1355,
+          "flagged_rate": 0.1888
+        },
+        {
+          "threshold": 0.425,
+          "precision": 0.5256,
+          "recall": 0.278,
+          "f1": 0.3636,
+          "fnr": 0.722,
+          "fpr": 0.0955,
+          "flagged_rate": 0.1458
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.5345,
+          "recall": 0.2102,
+          "f1": 0.3017,
+          "fnr": 0.7898,
+          "fpr": 0.0697,
+          "flagged_rate": 0.1084
+        },
+        {
+          "threshold": 0.475,
+          "precision": 0.5476,
+          "recall": 0.1559,
+          "f1": 0.2427,
+          "fnr": 0.8441,
+          "fpr": 0.049,
+          "flagged_rate": 0.0785
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5,
+          "recall": 0.0949,
+          "f1": 0.1595,
+          "fnr": 0.9051,
+          "fpr": 0.0361,
+          "flagged_rate": 0.0523
+        },
+        {
+          "threshold": 0.525,
+          "precision": 0.5429,
+          "recall": 0.0644,
+          "f1": 0.1152,
+          "fnr": 0.9356,
+          "fpr": 0.0206,
+          "flagged_rate": 0.0327
+        },
+        {
+          "threshold": 0.55,
+          "precision": 0.5161,
+          "recall": 0.0542,
+          "f1": 0.0982,
+          "fnr": 0.9458,
+          "fpr": 0.0194,
+          "flagged_rate": 0.029
+        },
+        {
+          "threshold": 0.575,
+          "precision": 0.5,
+          "recall": 0.0339,
+          "f1": 0.0635,
+          "fnr": 0.9661,
+          "fpr": 0.0129,
+          "flagged_rate": 0.0187
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.5,
+          "recall": 0.0203,
+          "f1": 0.0391,
+          "fnr": 0.9797,
+          "fpr": 0.0077,
+          "flagged_rate": 0.0112
+        },
+        {
+          "threshold": 0.625,
+          "precision": 0.4,
+          "recall": 0.0068,
+          "f1": 0.0133,
+          "fnr": 0.9932,
+          "fpr": 0.0039,
+          "flagged_rate": 0.0047
+        },
+        {
+          "threshold": 0.65,
+          "precision": 0.3333,
+          "recall": 0.0034,
+          "f1": 0.0067,
+          "fnr": 0.9966,
+          "fpr": 0.0026,
+          "flagged_rate": 0.0028
+        },
+        {
+          "threshold": 0.675,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.725,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.775,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        }
+      ]
+    },
+    "xgboost": {
+      "key": "xgboost",
+      "display_name": "XGBoost",
+      "cv_best_pr_auc": 0.4662,
+      "best_params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_weight": 8,
+        "n_estimators": 180,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "calibration": {
+        "method": "platt_sigmoid_on_val",
+        "applied": true,
+        "val_brier_before": 0.18433,
+        "val_brier_after": 0.184,
+        "selected_val_brier": 0.184
+      },
+      "recommended_thresholds": {
+        "low_max": 0.16,
+        "medium_max": 0.39,
+        "binary_operating_threshold": 0.16,
+        "target_min_recall": 0.85,
+        "val_tier_distribution": {
+          "LOW": {
+            "count": 259,
+            "volume_share": 0.2421,
+            "adverse_count": 36,
+            "observed_adverse_rate": 0.139
+          },
+          "MEDIUM": {
+            "count": 601,
+            "volume_share": 0.5617,
+            "adverse_count": 152,
+            "observed_adverse_rate": 0.2529
+          },
+          "HIGH": {
+            "count": 210,
+            "volume_share": 0.1963,
+            "adverse_count": 107,
+            "observed_adverse_rate": 0.5095
+          }
+        }
+      },
+      "val_composite_score": 0.55766,
+      "validation": {
+        "overall": {
+          "n_samples": 1070,
+          "n_positive": 295,
+          "positive_rate": 0.2757,
+          "threshold": 0.16,
+          "precision": 0.3194,
+          "recall": 0.878,
+          "f1": 0.4684,
+          "roc_auc": 0.6755,
+          "pr_auc": 0.4357,
+          "fnr": 0.122,
+          "fpr": 0.7123,
+          "flagged_rate": 0.7579,
+          "brier_score": 0.184,
+          "ece": 0.0191,
+          "confusion_matrix": {
+            "tn": 223,
+            "fp": 552,
+            "fn": 36,
+            "tp": 259
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 456,
+            "n_positive": 139,
+            "positive_rate": 0.3048,
+            "threshold": 0.16,
+            "precision": 0.3493,
+            "recall": 0.8921,
+            "f1": 0.502,
+            "roc_auc": 0.6657,
+            "pr_auc": 0.4607,
+            "fnr": 0.1079,
+            "fpr": 0.7287,
+            "flagged_rate": 0.7785,
+            "brier_score": 0.1975,
+            "ece": 0.0294,
+            "confusion_matrix": {
+              "tn": 86,
+              "fp": 231,
+              "fn": 15,
+              "tp": 124
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 614,
+            "n_positive": 156,
+            "positive_rate": 0.2541,
+            "threshold": 0.16,
+            "precision": 0.2961,
+            "recall": 0.8654,
+            "f1": 0.4412,
+            "roc_auc": 0.6807,
+            "pr_auc": 0.4197,
+            "fnr": 0.1346,
+            "fpr": 0.7009,
+            "flagged_rate": 0.7427,
+            "brier_score": 0.174,
+            "ece": 0.0256,
+            "confusion_matrix": {
+              "tn": 137,
+              "fp": 321,
+              "fn": 21,
+              "tp": 135
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 277,
+            "n_positive": 71,
+            "positive_rate": 0.2563,
+            "threshold": 0.16,
+            "precision": 0.3005,
+            "recall": 0.8592,
+            "f1": 0.4453,
+            "roc_auc": 0.6706,
+            "pr_auc": 0.417,
+            "fnr": 0.1408,
+            "fpr": 0.6893,
+            "flagged_rate": 0.7329,
+            "brier_score": 0.1776,
+            "ece": 0.0414,
+            "confusion_matrix": {
+              "tn": 64,
+              "fp": 142,
+              "fn": 10,
+              "tp": 61
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 312,
+            "n_positive": 72,
+            "positive_rate": 0.2308,
+            "threshold": 0.16,
+            "precision": 0.2596,
+            "recall": 0.8472,
+            "f1": 0.3974,
+            "roc_auc": 0.6669,
+            "pr_auc": 0.4258,
+            "fnr": 0.1528,
+            "fpr": 0.725,
+            "flagged_rate": 0.7532,
+            "brier_score": 0.1655,
+            "ece": 0.0413,
+            "confusion_matrix": {
+              "tn": 66,
+              "fp": 174,
+              "fn": 11,
+              "tp": 61
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 240,
+            "n_positive": 66,
+            "positive_rate": 0.275,
+            "threshold": 0.16,
+            "precision": 0.2989,
+            "recall": 0.8333,
+            "f1": 0.44,
+            "roc_auc": 0.6283,
+            "pr_auc": 0.4168,
+            "fnr": 0.1667,
+            "fpr": 0.7414,
+            "flagged_rate": 0.7667,
+            "brier_score": 0.1905,
+            "ece": 0.0673,
+            "confusion_matrix": {
+              "tn": 45,
+              "fp": 129,
+              "fn": 11,
+              "tp": 55
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 241,
+            "n_positive": 86,
+            "positive_rate": 0.3568,
+            "threshold": 0.16,
+            "precision": 0.4339,
+            "recall": 0.9535,
+            "f1": 0.5964,
+            "roc_auc": 0.7024,
+            "pr_auc": 0.5073,
+            "fnr": 0.0465,
+            "fpr": 0.6903,
+            "flagged_rate": 0.7842,
+            "brier_score": 0.2088,
+            "ece": 0.0885,
+            "confusion_matrix": {
+              "tn": 48,
+              "fp": 107,
+              "fn": 4,
+              "tp": 82
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6283,
+        "worst_subgroup_fnr": 0.1667,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 259,
+            "volume_share": 0.2421,
+            "adverse_count": 36,
+            "observed_adverse_rate": 0.139
+          },
+          "MEDIUM": {
+            "count": 601,
+            "volume_share": 0.5617,
+            "adverse_count": 152,
+            "observed_adverse_rate": 0.2529
+          },
+          "HIGH": {
+            "count": 210,
+            "volume_share": 0.1963,
+            "adverse_count": 107,
+            "observed_adverse_rate": 0.5095
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "n_samples": 1467,
+          "n_positive": 391,
+          "positive_rate": 0.2665,
+          "threshold": 0.16,
+          "precision": 0.3107,
+          "recall": 0.913,
+          "f1": 0.4636,
+          "roc_auc": 0.6947,
+          "pr_auc": 0.4426,
+          "fnr": 0.087,
+          "fpr": 0.7361,
+          "flagged_rate": 0.7832,
+          "brier_score": 0.1778,
+          "ece": 0.0222,
+          "confusion_matrix": {
+            "tn": 284,
+            "fp": 792,
+            "fn": 34,
+            "tp": 357
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 641,
+            "n_positive": 173,
+            "positive_rate": 0.2699,
+            "threshold": 0.16,
+            "precision": 0.3141,
+            "recall": 0.9422,
+            "f1": 0.4711,
+            "roc_auc": 0.722,
+            "pr_auc": 0.4746,
+            "fnr": 0.0578,
+            "fpr": 0.7607,
+            "flagged_rate": 0.8097,
+            "brier_score": 0.1747,
+            "ece": 0.0372,
+            "confusion_matrix": {
+              "tn": 112,
+              "fp": 356,
+              "fn": 10,
+              "tp": 163
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 826,
+            "n_positive": 218,
+            "positive_rate": 0.2639,
+            "threshold": 0.16,
+            "precision": 0.3079,
+            "recall": 0.8899,
+            "f1": 0.4575,
+            "roc_auc": 0.6731,
+            "pr_auc": 0.4153,
+            "fnr": 0.1101,
+            "fpr": 0.7171,
+            "flagged_rate": 0.7627,
+            "brier_score": 0.1802,
+            "ece": 0.0138,
+            "confusion_matrix": {
+              "tn": 172,
+              "fp": 436,
+              "fn": 24,
+              "tp": 194
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 396,
+            "n_positive": 94,
+            "positive_rate": 0.2374,
+            "threshold": 0.16,
+            "precision": 0.2733,
+            "recall": 0.8723,
+            "f1": 0.4162,
+            "roc_auc": 0.6751,
+            "pr_auc": 0.4019,
+            "fnr": 0.1277,
+            "fpr": 0.7219,
+            "flagged_rate": 0.7576,
+            "brier_score": 0.1676,
+            "ece": 0.0445,
+            "confusion_matrix": {
+              "tn": 84,
+              "fp": 218,
+              "fn": 12,
+              "tp": 82
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 475,
+            "n_positive": 115,
+            "positive_rate": 0.2421,
+            "threshold": 0.16,
+            "precision": 0.28,
+            "recall": 0.913,
+            "f1": 0.4286,
+            "roc_auc": 0.6396,
+            "pr_auc": 0.3391,
+            "fnr": 0.087,
+            "fpr": 0.75,
+            "flagged_rate": 0.7895,
+            "brier_score": 0.1783,
+            "ece": 0.0309,
+            "confusion_matrix": {
+              "tn": 90,
+              "fp": 270,
+              "fn": 10,
+              "tp": 105
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 308,
+            "n_positive": 82,
+            "positive_rate": 0.2662,
+            "threshold": 0.16,
+            "precision": 0.3086,
+            "recall": 0.9146,
+            "f1": 0.4615,
+            "roc_auc": 0.6976,
+            "pr_auc": 0.4387,
+            "fnr": 0.0854,
+            "fpr": 0.7434,
+            "flagged_rate": 0.789,
+            "brier_score": 0.178,
+            "ece": 0.0248,
+            "confusion_matrix": {
+              "tn": 58,
+              "fp": 168,
+              "fn": 7,
+              "tp": 75
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 288,
+            "n_positive": 100,
+            "positive_rate": 0.3472,
+            "threshold": 0.16,
+            "precision": 0.4113,
+            "recall": 0.95,
+            "f1": 0.574,
+            "roc_auc": 0.7575,
+            "pr_auc": 0.6259,
+            "fnr": 0.05,
+            "fpr": 0.7234,
+            "flagged_rate": 0.8021,
+            "brier_score": 0.1905,
+            "ece": 0.0642,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 136,
+              "fn": 5,
+              "tp": 95
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.6396,
+        "worst_subgroup_fnr": 0.1277,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 318,
+            "volume_share": 0.2168,
+            "adverse_count": 34,
+            "observed_adverse_rate": 0.1069
+          },
+          "MEDIUM": {
+            "count": 866,
+            "volume_share": 0.5903,
+            "adverse_count": 219,
+            "observed_adverse_rate": 0.2529
+          },
+          "HIGH": {
+            "count": 283,
+            "volume_share": 0.1929,
+            "adverse_count": 138,
+            "observed_adverse_rate": 0.4876
+          }
+        }
+      },
+      "holdout_templates": {
+        "overall": {
+          "n_samples": 848,
+          "n_positive": 313,
+          "positive_rate": 0.3691,
+          "threshold": 0.16,
+          "precision": 0.4188,
+          "recall": 0.9233,
+          "f1": 0.5763,
+          "roc_auc": 0.6975,
+          "pr_auc": 0.5429,
+          "fnr": 0.0767,
+          "fpr": 0.7495,
+          "flagged_rate": 0.8137,
+          "brier_score": 0.211,
+          "ece": 0.0579,
+          "confusion_matrix": {
+            "tn": 134,
+            "fp": 401,
+            "fn": 24,
+            "tp": 289
+          }
+        },
+        "by_vehicle_category": {
+          "PRIVATE_CAR": {
+            "n_samples": 371,
+            "n_positive": 143,
+            "positive_rate": 0.3854,
+            "threshold": 0.16,
+            "precision": 0.4236,
+            "recall": 0.9301,
+            "f1": 0.5821,
+            "roc_auc": 0.688,
+            "pr_auc": 0.5692,
+            "fnr": 0.0699,
+            "fpr": 0.7939,
+            "flagged_rate": 0.8464,
+            "brier_score": 0.2161,
+            "ece": 0.06,
+            "confusion_matrix": {
+              "tn": 47,
+              "fp": 181,
+              "fn": 10,
+              "tp": 133
+            }
+          },
+          "TWO_WHEELER": {
+            "n_samples": 477,
+            "n_positive": 170,
+            "positive_rate": 0.3564,
+            "threshold": 0.16,
+            "precision": 0.4149,
+            "recall": 0.9176,
+            "f1": 0.5714,
+            "roc_auc": 0.7058,
+            "pr_auc": 0.5333,
+            "fnr": 0.0824,
+            "fpr": 0.7166,
+            "flagged_rate": 0.7883,
+            "brier_score": 0.207,
+            "ece": 0.0562,
+            "confusion_matrix": {
+              "tn": 87,
+              "fp": 220,
+              "fn": 14,
+              "tp": 156
+            }
+          }
+        },
+        "by_amendment_category": {
+          "VEHICLE_INFO": {
+            "n_samples": 227,
+            "n_positive": 86,
+            "positive_rate": 0.3789,
+            "threshold": 0.16,
+            "precision": 0.4118,
+            "recall": 0.8953,
+            "f1": 0.5641,
+            "roc_auc": 0.628,
+            "pr_auc": 0.5207,
+            "fnr": 0.1047,
+            "fpr": 0.7801,
+            "flagged_rate": 0.8238,
+            "brier_score": 0.2293,
+            "ece": 0.0686,
+            "confusion_matrix": {
+              "tn": 31,
+              "fp": 110,
+              "fn": 9,
+              "tp": 77
+            }
+          },
+          "COVERAGE_IDV": {
+            "n_samples": 245,
+            "n_positive": 73,
+            "positive_rate": 0.298,
+            "threshold": 0.16,
+            "precision": 0.342,
+            "recall": 0.9041,
+            "f1": 0.4962,
+            "roc_auc": 0.6935,
+            "pr_auc": 0.4583,
+            "fnr": 0.0959,
+            "fpr": 0.7384,
+            "flagged_rate": 0.7878,
+            "brier_score": 0.1897,
+            "ece": 0.0223,
+            "confusion_matrix": {
+              "tn": 45,
+              "fp": 127,
+              "fn": 7,
+              "tp": 66
+            }
+          },
+          "OWNERSHIP_USAGE": {
+            "n_samples": 203,
+            "n_positive": 79,
+            "positive_rate": 0.3892,
+            "threshold": 0.16,
+            "precision": 0.4451,
+            "recall": 0.9747,
+            "f1": 0.6111,
+            "roc_auc": 0.7171,
+            "pr_auc": 0.5708,
+            "fnr": 0.0253,
+            "fpr": 0.7742,
+            "flagged_rate": 0.8522,
+            "brier_score": 0.2118,
+            "ece": 0.1076,
+            "confusion_matrix": {
+              "tn": 28,
+              "fp": 96,
+              "fn": 2,
+              "tp": 77
+            }
+          },
+          "CLAIMS_RISK": {
+            "n_samples": 173,
+            "n_positive": 75,
+            "positive_rate": 0.4335,
+            "threshold": 0.16,
+            "precision": 0.5036,
+            "recall": 0.92,
+            "f1": 0.6509,
+            "roc_auc": 0.7305,
+            "pr_auc": 0.6209,
+            "fnr": 0.08,
+            "fpr": 0.6939,
+            "flagged_rate": 0.7919,
+            "brier_score": 0.2162,
+            "ece": 0.1071,
+            "confusion_matrix": {
+              "tn": 30,
+              "fp": 68,
+              "fn": 6,
+              "tp": 69
+            }
+          }
+        },
+        "worst_subgroup_roc_auc": 0.628,
+        "worst_subgroup_fnr": 0.1047,
+        "three_tier_distribution": {
+          "LOW": {
+            "count": 158,
+            "volume_share": 0.1863,
+            "adverse_count": 24,
+            "observed_adverse_rate": 0.1519
+          },
+          "MEDIUM": {
+            "count": 402,
+            "volume_share": 0.4741,
+            "adverse_count": 126,
+            "observed_adverse_rate": 0.3134
+          },
+          "HIGH": {
+            "count": 288,
+            "volume_share": 0.3396,
+            "adverse_count": 163,
+            "observed_adverse_rate": 0.566
+          }
+        }
+      },
+      "val_threshold_sweep": [
+        {
+          "threshold": 0.1,
+          "precision": 0.2757,
+          "recall": 1.0,
+          "f1": 0.4322,
+          "fnr": 0.0,
+          "fpr": 1.0,
+          "flagged_rate": 1.0
+        },
+        {
+          "threshold": 0.125,
+          "precision": 0.2755,
+          "recall": 0.9966,
+          "f1": 0.4317,
+          "fnr": 0.0034,
+          "fpr": 0.9974,
+          "flagged_rate": 0.9972
+        },
+        {
+          "threshold": 0.15,
+          "precision": 0.3023,
+          "recall": 0.9254,
+          "f1": 0.4558,
+          "fnr": 0.0746,
+          "fpr": 0.8129,
+          "flagged_rate": 0.8439
+        },
+        {
+          "threshold": 0.175,
+          "precision": 0.3271,
+          "recall": 0.8237,
+          "f1": 0.4682,
+          "fnr": 0.1763,
+          "fpr": 0.6452,
+          "flagged_rate": 0.6944
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.3465,
+          "recall": 0.7729,
+          "f1": 0.4785,
+          "fnr": 0.2271,
+          "fpr": 0.5548,
+          "flagged_rate": 0.615
+        },
+        {
+          "threshold": 0.225,
+          "precision": 0.357,
+          "recall": 0.7153,
+          "f1": 0.4763,
+          "fnr": 0.2847,
+          "fpr": 0.4903,
+          "flagged_rate": 0.5523
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.3776,
+          "recall": 0.6847,
+          "f1": 0.4867,
+          "fnr": 0.3153,
+          "fpr": 0.4297,
+          "flagged_rate": 0.5
+        },
+        {
+          "threshold": 0.275,
+          "precision": 0.4013,
+          "recall": 0.6407,
+          "f1": 0.4935,
+          "fnr": 0.3593,
+          "fpr": 0.3639,
+          "flagged_rate": 0.4402
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.4118,
+          "recall": 0.5695,
+          "f1": 0.478,
+          "fnr": 0.4305,
+          "fpr": 0.3097,
+          "flagged_rate": 0.3813
+        },
+        {
+          "threshold": 0.325,
+          "precision": 0.4294,
+          "recall": 0.5153,
+          "f1": 0.4684,
+          "fnr": 0.4847,
+          "fpr": 0.2606,
+          "flagged_rate": 0.3308
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.4533,
+          "recall": 0.461,
+          "f1": 0.4571,
+          "fnr": 0.539,
+          "fpr": 0.2116,
+          "flagged_rate": 0.2804
+        },
+        {
+          "threshold": 0.375,
+          "precision": 0.4813,
+          "recall": 0.3932,
+          "f1": 0.4328,
+          "fnr": 0.6068,
+          "fpr": 0.1613,
+          "flagged_rate": 0.2252
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.513,
+          "recall": 0.3356,
+          "f1": 0.4057,
+          "fnr": 0.6644,
+          "fpr": 0.1213,
+          "flagged_rate": 0.1804
+        },
+        {
+          "threshold": 0.425,
+          "precision": 0.5166,
+          "recall": 0.2644,
+          "f1": 0.3498,
+          "fnr": 0.7356,
+          "fpr": 0.0942,
+          "flagged_rate": 0.1411
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.5378,
+          "recall": 0.2169,
+          "f1": 0.3092,
+          "fnr": 0.7831,
+          "fpr": 0.071,
+          "flagged_rate": 0.1112
+        },
+        {
+          "threshold": 0.475,
+          "precision": 0.5319,
+          "recall": 0.1695,
+          "f1": 0.2571,
+          "fnr": 0.8305,
+          "fpr": 0.0568,
+          "flagged_rate": 0.0879
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5902,
+          "recall": 0.122,
+          "f1": 0.2022,
+          "fnr": 0.878,
+          "fpr": 0.0323,
+          "flagged_rate": 0.057
+        },
+        {
+          "threshold": 0.525,
+          "precision": 0.5682,
+          "recall": 0.0847,
+          "f1": 0.1475,
+          "fnr": 0.9153,
+          "fpr": 0.0245,
+          "flagged_rate": 0.0411
+        },
+        {
+          "threshold": 0.55,
+          "precision": 0.4643,
+          "recall": 0.0441,
+          "f1": 0.0805,
+          "fnr": 0.9559,
+          "fpr": 0.0194,
+          "flagged_rate": 0.0262
+        },
+        {
+          "threshold": 0.575,
+          "precision": 0.5294,
+          "recall": 0.0305,
+          "f1": 0.0577,
+          "fnr": 0.9695,
+          "fpr": 0.0103,
+          "flagged_rate": 0.0159
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.4545,
+          "recall": 0.0169,
+          "f1": 0.0327,
+          "fnr": 0.9831,
+          "fpr": 0.0077,
+          "flagged_rate": 0.0103
+        },
+        {
+          "threshold": 0.625,
+          "precision": 0.3333,
+          "recall": 0.0034,
+          "f1": 0.0067,
+          "fnr": 0.9966,
+          "fpr": 0.0026,
+          "flagged_rate": 0.0028
+        },
+        {
+          "threshold": 0.65,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0013,
+          "flagged_rate": 0.0009
+        },
+        {
+          "threshold": 0.675,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0013,
+          "flagged_rate": 0.0009
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.725,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.775,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "flagged_rate": 0.0
+        }
+      ]
+    }
+  },
+  "global_shap_top_features": [
+    {
+      "feature": "doc_completeness_ratio",
+      "display_name": "Supporting Document Completeness Ratio",
+      "mean_abs_shap": 0.31444
+    },
+    {
+      "feature": "required_docs_count",
+      "display_name": "Required Supporting Documents Count",
+      "mean_abs_shap": 0.10146
+    },
+    {
+      "feature": "missing_docs_count",
+      "display_name": "Missing Supporting Documents Count",
+      "mean_abs_shap": 0.08935
+    },
+    {
+      "feature": "ncb_claim_conflict_indicator",
+      "display_name": "NCB / Claim History Conflict Indicator",
+      "mean_abs_shap": 0.0777
+    },
+    {
+      "feature": "field_change_count",
+      "display_name": "Number of Fields Changed",
+      "mean_abs_shap": 0.06741
+    },
+    {
+      "feature": "days_into_policy",
+      "display_name": "Days Elapsed Into Policy",
+      "mean_abs_shap": 0.06276
+    },
+    {
+      "feature": "rapid_repeat_amendment_flag",
+      "display_name": "Rapid Repeat Amendment (<30 days)",
+      "mean_abs_shap": 0.06264
+    },
+    {
+      "feature": "days_since_last_amendment",
+      "display_name": "Days Since Previous Amendment",
+      "mean_abs_shap": 0.05641
+    },
+    {
+      "feature": "days_to_expiry",
+      "display_name": "Days Remaining to Policy Expiry",
+      "mean_abs_shap": 0.05243
+    },
+    {
+      "feature": "prior_amendment_count_on_policy",
+      "display_name": "Prior Amendments on This Policy",
+      "mean_abs_shap": 0.05119
+    },
+    {
+      "feature": "newly_disclosed_claim_flag",
+      "display_name": "Newly Disclosed Claim Flag",
+      "mean_abs_shap": 0.04477
+    },
+    {
+      "feature": "vehicle_age_years",
+      "display_name": "Vehicle Age (Years)",
+      "mean_abs_shap": 0.03655
+    },
+    {
+      "feature": "ex_showroom_price_inr",
+      "display_name": "Ex-Showroom Price (INR)",
+      "mean_abs_shap": 0.02857
+    },
+    {
+      "feature": "docs_uploaded_count",
+      "display_name": "Uploaded Supporting Documents Count",
+      "mean_abs_shap": 0.02816
+    },
+    {
+      "feature": "current_idv_inr",
+      "display_name": "Current IDV (INR)",
+      "mean_abs_shap": 0.02448
+    }
+  ],
+  "sample_local_explanations": [
+    {
+      "amendment_id": "AMD-200015",
+      "vehicle_category": "TWO_WHEELER",
+      "amendment_category": "VEHICLE_INFO",
+      "predicted_probability_pct": 34.99,
+      "actual_adverse_outcome": 1,
+      "risk_increasing_factors": [
+        {
+          "feature": "doc_completeness_ratio",
+          "display_name": "Supporting Document Completeness Ratio",
+          "shap_value": 0.28915,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "abs_idv_change_pct",
+          "display_name": "IDV Change Magnitude (%)",
+          "shap_value": 0.097,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "idv_deviation_from_expected",
+          "display_name": "IDV Deviation From GR-8 Expected",
+          "shap_value": 0.09114,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "required_docs_count",
+          "display_name": "Required Supporting Documents Count",
+          "shap_value": 0.08724,
+          "direction": "INCREASES_RISK"
+        }
+      ],
+      "risk_decreasing_factors": [
+        {
+          "feature": "days_since_last_amendment",
+          "display_name": "Days Since Previous Amendment",
+          "shap_value": -0.0774,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "prior_amendment_count_on_policy",
+          "display_name": "Prior Amendments on This Policy",
+          "shap_value": -0.06502,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "ncb_claim_conflict_indicator",
+          "display_name": "NCB / Claim History Conflict Indicator",
+          "shap_value": -0.04626,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "days_to_expiry",
+          "display_name": "Days Remaining to Policy Expiry",
+          "shap_value": -0.04385,
+          "direction": "DECREASES_RISK"
+        }
+      ],
+      "explanation_disclaimer": "Contributing factors reflect statistical associations learned by the ML model and are NOT causal explanations."
+    },
+    {
+      "amendment_id": "AMD-200016",
+      "vehicle_category": "TWO_WHEELER",
+      "amendment_category": "COVERAGE_IDV",
+      "predicted_probability_pct": 19.51,
+      "actual_adverse_outcome": 0,
+      "risk_increasing_factors": [
+        {
+          "feature": "required_docs_count",
+          "display_name": "Required Supporting Documents Count",
+          "shap_value": 0.07208,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "idv_change_pct",
+          "display_name": "IDV Change (%)",
+          "shap_value": 0.04794,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "total_premium_inr",
+          "display_name": "Total Annual Premium (INR)",
+          "shap_value": 0.04482,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "days_since_last_amendment",
+          "display_name": "Days Since Previous Amendment",
+          "shap_value": 0.02885,
+          "direction": "INCREASES_RISK"
+        }
+      ],
+      "risk_decreasing_factors": [
+        {
+          "feature": "doc_completeness_ratio",
+          "display_name": "Supporting Document Completeness Ratio",
+          "shap_value": -0.34319,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "missing_docs_count",
+          "display_name": "Missing Supporting Documents Count",
+          "shap_value": -0.09956,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "ncb_claim_conflict_indicator",
+          "display_name": "NCB / Claim History Conflict Indicator",
+          "shap_value": -0.05508,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "rapid_repeat_amendment_flag",
+          "display_name": "Rapid Repeat Amendment (<30 days)",
+          "shap_value": -0.04115,
+          "direction": "DECREASES_RISK"
+        }
+      ],
+      "explanation_disclaimer": "Contributing factors reflect statistical associations learned by the ML model and are NOT causal explanations."
+    },
+    {
+      "amendment_id": "AMD-200017",
+      "vehicle_category": "TWO_WHEELER",
+      "amendment_category": "COVERAGE_IDV",
+      "predicted_probability_pct": 35.27,
+      "actual_adverse_outcome": 0,
+      "risk_increasing_factors": [
+        {
+          "feature": "doc_completeness_ratio",
+          "display_name": "Supporting Document Completeness Ratio",
+          "shap_value": 0.32837,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "prior_amendment_count_on_policy",
+          "display_name": "Prior Amendments on This Policy",
+          "shap_value": 0.1485,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "required_docs_count",
+          "display_name": "Required Supporting Documents Count",
+          "shap_value": 0.08645,
+          "direction": "INCREASES_RISK"
+        },
+        {
+          "feature": "total_premium_inr",
+          "display_name": "Total Annual Premium (INR)",
+          "shap_value": 0.04784,
+          "direction": "INCREASES_RISK"
+        }
+      ],
+      "risk_decreasing_factors": [
+        {
+          "feature": "days_into_policy",
+          "display_name": "Days Elapsed Into Policy",
+          "shap_value": -0.05491,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "ncb_claim_conflict_indicator",
+          "display_name": "NCB / Claim History Conflict Indicator",
+          "shap_value": -0.04885,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "field_change_count",
+          "display_name": "Number of Fields Changed",
+          "shap_value": -0.0453,
+          "direction": "DECREASES_RISK"
+        },
+        {
+          "feature": "days_to_expiry",
+          "display_name": "Days Remaining to Policy Expiry",
+          "shap_value": -0.04075,
+          "direction": "DECREASES_RISK"
+        }
+      ],
+      "explanation_disclaimer": "Contributing factors reflect statistical associations learned by the ML model and are NOT causal explanations."
+    }
+  ],
+  "explanation_disclaimer": "Contributing factors reflect statistical associations learned by the ML model and are NOT causal explanations."
+}
