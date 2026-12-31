@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     # PostgreSQL-first primary database URL
     DATABASE_URL: str = (
-        "postgresql+psycopg://postgres:postgres@localhost:5432/agnal_insurance_risk"
+        "postgresql+psycopg://postgres:postgres@localhost:5432/motor_insurance_risk"
     )
 
     # JWT & Password Reset (override JWT_SECRET_KEY in .env for any non-local environment)
@@ -36,12 +36,12 @@ class Settings(BaseSettings):
 
     # Demo seeded accounts (local development only)
     SEED_DEMO_USERS: bool = True
-    DEMO_POLICY_ADMIN_EMAIL: str = "policy.admin@agnal.in"
-    DEMO_POLICY_ADMIN_PASSWORD: str = "AgnalAdmin@123"
-    DEMO_UNDERWRITER_EMAIL: str = "underwriter@agnal.in"
-    DEMO_UNDERWRITER_PASSWORD: str = "AgnalUW@123"
-    DEMO_AUDITOR_EMAIL: str = "auditor.manager@agnal.in"
-    DEMO_AUDITOR_PASSWORD: str = "AgnalAudit@123"
+    DEMO_POLICY_ADMIN_EMAIL: str = "policy.admin@motorrisk.in"
+    DEMO_POLICY_ADMIN_PASSWORD: str = "MotorAdmin@123"
+    DEMO_UNDERWRITER_EMAIL: str = "underwriter@motorrisk.in"
+    DEMO_UNDERWRITER_PASSWORD: str = "MotorUW@123"
+    DEMO_AUDITOR_EMAIL: str = "auditor.manager@motorrisk.in"
+    DEMO_AUDITOR_PASSWORD: str = "MotorAudit@123"
 
     # PDF document storage (manual inspection only — no OCR or AI parsing in MVP)
     PDF_STORAGE_DIR: str = str(REPO_ROOT / "storage" / "documents")

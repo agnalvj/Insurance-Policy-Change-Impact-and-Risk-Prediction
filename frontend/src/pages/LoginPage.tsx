@@ -5,9 +5,9 @@ import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../services/apiClient';
 
 const DEMO_ACCOUNTS = [
-  { role: 'Policy Admin', email: 'policy.admin@agnal.in', pass: 'AgnalAdmin@123' },
-  { role: 'Underwriter', email: 'underwriter@agnal.in', pass: 'AgnalUW@123' },
-  { role: 'Auditor / Manager', email: 'auditor.manager@agnal.in', pass: 'AgnalAudit@123' },
+  { role: 'Policy Admin', email: 'policy.admin@motorrisk.in', pass: 'MotorAdmin@123' },
+  { role: 'Underwriter', email: 'underwriter@motorrisk.in', pass: 'MotorUW@123' },
+  { role: 'Auditor / Manager', email: 'auditor.manager@motorrisk.in', pass: 'MotorAudit@123' },
 ];
 
 export function LoginPage() {
@@ -80,7 +80,7 @@ export function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
-                  placeholder="name@agnal.in"
+                  placeholder="name@motorrisk.in"
                 />
               </div>
             </div>

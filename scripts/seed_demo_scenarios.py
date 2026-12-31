@@ -1,4 +1,4 @@
-"""Idempotent end-to-end demo scenario seeder for Agnal (Milestone 5).
+"""Idempotent end-to-end demo scenario seeder (Milestone 5).
 
 Creates the 3 demo role accounts, default active thresholds, synced ML registry,
 and 4 realistic Indian motor-insurance demo policies + amendments scored by the

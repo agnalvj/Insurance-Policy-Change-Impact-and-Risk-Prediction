@@ -1,4 +1,4 @@
-# Model Evaluation & Selection Report — Agnal (v1.0.0)
+# Model Evaluation & Selection Report (v1.0.0)
 
 > **Critical Validity Disclaimer:** All models below were trained and evaluated on **synthetic adverse outcomes** generated from documented Indian motor-insurance scenarios with Gaussian unobserved noise (`σ = 1.05`). Strong or stable metrics here verify leakage-free pipeline engineering, ranking consistency, calibration, and subgroup monitoring — they **do NOT** establish real-world predictive validity or production readiness.
 

@@ -53,7 +53,7 @@ def save_roc_pr_comparison(
     axes[1].set_ylabel("Precision")
     axes[1].legend(loc="upper right")
 
-    fig.suptitle("Agnal Model Comparison — Synthetic Outcome Benchmark (Not Real-World Validity)", y=1.02)
+    fig.suptitle("Model Comparison — Synthetic Outcome Benchmark (Not Real-World Validity)", y=1.02)
     path = output_dir / "roc_pr_comparison.png"
     fig.savefig(path)
     plt.close(fig)

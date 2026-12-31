@@ -1,4 +1,4 @@
-"""FastAPI application entry point for Agnal Insurance Policy Change Risk Prediction."""
+"""FastAPI application entry point for Insurance Policy Change Risk Prediction."""
 
 from __future__ import annotations
 

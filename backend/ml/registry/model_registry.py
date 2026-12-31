@@ -1,4 +1,4 @@
-"""Versioned Joblib model registry and runtime prediction interface for Agnal."""
+"""Versioned Joblib model registry and runtime prediction interface."""
 
 from __future__ import annotations
 

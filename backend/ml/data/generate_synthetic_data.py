@@ -1,4 +1,4 @@
-"""Reproducible, evidence-grounded synthetic data generator for Agnal (Milestone 1).
+"""Reproducible, evidence-grounded synthetic data generator (Milestone 1).
 
 Generates realistic Indian motor-insurance policies (Private Cars & Two-Wheelers),
 versioned mid-term amendments across all four categories, and outcome records honoring

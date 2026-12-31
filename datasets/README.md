@@ -1,6 +1,6 @@
-# Datasets Directory — Agnal
+# Datasets Directory
 
-This directory stores dataset artifacts across the **hybrid public + synthetic data strategy** for **Insurance Policy Change Impact and Risk Prediction – Agnal**.
+This directory stores dataset artifacts across the **hybrid public + synthetic data strategy** for **Insurance Policy Change Impact and Risk Prediction**.
 
 > **Status (Milestone 0):** No datasets have been downloaded or generated yet. Data engineering begins in **Milestone 1**.
 

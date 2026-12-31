@@ -1,6 +1,6 @@
-# Architecture & Technical Decisions (ADR Log) — Agnal
+# Architecture & Technical Decisions (ADR Log)
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **Purpose:** Record significant architectural, ML, data, and security decisions with rationale and consequences. Read this file before starting each new milestone.
 
 ---
@@ -147,10 +147,10 @@
 
 ---
 
-## ADR-017: Direct `bcrypt` Hashing, Single-Use Hashed Reset Tokens & `@agnal.in` Demo Domain
+## ADR-017: Direct `bcrypt` Hashing, Single-Use Hashed Reset Tokens & `@motorrisk.in` Demo Domain
 - **Status:** Accepted (Milestone 3)
 - **Context:** `email-validator` (used by Pydantic `EmailStr`) rejects reserved `.local` TLDs, and password reset tokens must never be stored in plain text.
-- **Decision:** Use direct `bcrypt` (12 rounds) for password hashing, SHA-256-hashed expiring single-use tokens in `password_reset_tokens` (exposing `dev_reset_token` strictly when `APP_ENV=development`), and `@agnal.in` for seeded local demo accounts (`policy.admin@agnal.in`, `underwriter@agnal.in`, `auditor.manager@agnal.in`).
+- **Decision:** Use direct `bcrypt` (12 rounds) for password hashing, SHA-256-hashed expiring single-use tokens in `password_reset_tokens` (exposing `dev_reset_token` strictly when `APP_ENV=development`), and `@motorrisk.in` for seeded local demo accounts (`policy.admin@motorrisk.in`, `underwriter@motorrisk.in`, `auditor.manager@motorrisk.in`).
 - **Consequences:** Standards-compliant email validation, zero plain-text credentials or tokens persisted, and clean local password-reset verification.
 
 ---

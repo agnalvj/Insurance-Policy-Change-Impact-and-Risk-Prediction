@@ -1,6 +1,6 @@
-# PROJECT CHECKLIST — Agnal
+# PROJECT CHECKLIST
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **Rule:** Never mark an item `Completed` before it is implemented and verified. Update this file at the end of every milestone.
 
 **Status Legend:** `[x]` Completed | `[~]` In Progress | `[ ]` Pending | `[!]` Blocked
@@ -75,7 +75,7 @@
 
 ## Milestone 3 — Backend (`Completed` — Verified on Live PostgreSQL 17.5)
 
-- `[x]` **Verify local PostgreSQL 17.5 installation and create database** *(`agnal_insurance_risk` & `agnal_insurance_risk_test` created, `14` tables, `10/10` native `jsonb` verified via `scripts/verify_postgres.py`)*
+- `[x]` **Verify local PostgreSQL 17.5 installation and create database** *(`motor_insurance_risk` & `motor_insurance_risk_test` created, `14` tables, `10/10` native `jsonb` verified via `scripts/verify_postgres.py`)*
 - `[x]` Define SQLAlchemy 2.0 models (all 13 core tables, `JSONB` variant, append-only immutability rules) (`backend/app/models/entities.py`)
 - `[x]` Set up Alembic migrations and initial schema migration (`backend/alembic/`, `0001_initial_schema.py` — verified `upgrade head`)
 - `[x]` Implement config management (`pydantic-settings`) and secure JWT + bcrypt auth (`backend/app/core/`)

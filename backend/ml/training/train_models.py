@@ -351,7 +351,7 @@ def _write_evaluation_report(payload: dict[str, Any], winner: dict[str, Any]) ->
     cm = winner["test"]["overall"]["confusion_matrix"]
 
     lines = [
-        f"# Model Evaluation & Selection Report — Agnal ({payload['model_version']})",
+        f"# Model Evaluation & Selection Report ({payload['model_version']})",
         "",
         "> **Critical Validity Disclaimer:** All models below were trained and evaluated on **synthetic adverse outcomes** generated from documented Indian motor-insurance scenarios with Gaussian unobserved noise (`σ = 1.05`). Strong or stable metrics here verify leakage-free pipeline engineering, ranking consistency, calibration, and subgroup monitoring — they **do NOT** establish real-world predictive validity or production readiness.",
         "",

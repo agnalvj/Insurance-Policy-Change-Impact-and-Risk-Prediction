@@ -1,6 +1,6 @@
-# PROJECT DOCUMENTATION — Agnal
+# PROJECT DOCUMENTATION
 
-**Project Name:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project Name:** Insurance Policy Change Impact and Risk Prediction  
 **Target Market:** India (Private Cars & Two-Wheelers)  
 **Document Role:** Central Source of Truth  
 **Current Milestone:** Milestone 5 — Integration & Testing (**Completed — Full MVP Verified on Live PostgreSQL 17.5**)  
@@ -10,9 +10,9 @@
 
 ## 1. Project Purpose
 
-Agnal is a full-stack Machine Learning application for Indian motor insurance that predicts the probability of an **adverse outcome** resulting from a proposed mid-term policy amendment (endorsement).
+This application is a full-stack Machine Learning system for Indian motor insurance that predicts the probability of an **adverse outcome** resulting from a proposed mid-term policy amendment (endorsement).
 
-Throughout a motor insurance policy lifecycle, policyholders request changes to vehicle details, coverage/IDV, ownership/usage, and claims-related disclosures. Some amendments introduce inconsistency, coverage conflict, underwriting error, or downstream claim dispute risk. Agnal helps insurers:
+Throughout a motor insurance policy lifecycle, policyholders request changes to vehicle details, coverage/IDV, ownership/usage, and claims-related disclosures. Some amendments introduce inconsistency, coverage conflict, underwriting error, or downstream claim dispute risk. This system helps insurers:
 
 1. Estimate adverse-outcome risk using a **trained ML model** (core of the project — never an LLM or hardcoded score).
 2. Detect mandatory rule violations and potential coverage conflicts via a **separate deterministic business-rules engine**.

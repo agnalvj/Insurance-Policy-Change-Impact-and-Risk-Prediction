@@ -1,4 +1,4 @@
-"""PostgreSQL-first SQLAlchemy 2.0 ORM models for Agnal (all 13 core tables).
+"""PostgreSQL-first SQLAlchemy 2.0 ORM models (all 13 core tables).
 
 Uses `JSON().with_variant(JSONB(), "postgresql")` so PostgreSQL gets native JSONB
 while isolated automated tests can run cleanly on SQLite.

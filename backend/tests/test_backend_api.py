@@ -26,7 +26,7 @@ from backend.app.models.entities import User
 @pytest.fixture()
 def api_ctx(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     custom_db_url = os.getenv("TEST_DATABASE_URL")
-    db_url = custom_db_url or f"sqlite:///{tmp_path / 'test_agnal.db'}"
+    db_url = custom_db_url or f"sqlite:///{tmp_path / 'test_motor_risk.db'}"
     test_engine = create_engine_for_url(db_url)
     TestingSession = sessionmaker(autocommit=False, autoflush=False, bind=test_engine, future=True)
     if custom_db_url:

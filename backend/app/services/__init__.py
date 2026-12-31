@@ -1,1 +1,1 @@
-"""Business domain services for Agnal."""
+"""Business domain services for Insurance Policy Change Risk Prediction."""

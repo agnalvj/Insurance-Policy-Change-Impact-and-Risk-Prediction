@@ -1,9 +1,9 @@
-# End-to-End Demo Scenarios Guide — Agnal
+# End-to-End Demo Scenarios Guide
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **Purpose:** Walk through all three user roles, core workflows, ML/SHAP outputs, deterministic business-rule enforcement, versioning, manual PDF handling, and governance features.
 
-> **Database Note:** Agnal targets **PostgreSQL** (`DATABASE_URL=postgresql+psycopg://...`). Once PostgreSQL is installed locally, run Alembic + the demo seeder against PostgreSQL. For an immediate local demo before installing PostgreSQL, you may temporarily point `DATABASE_URL` to a local SQLite file (e.g., `sqlite:///./agnal_demo.db`) — **do not** commit `.db` files.
+> **Database Note:** The application targets **PostgreSQL** (`DATABASE_URL=postgresql+psycopg://...`). Once PostgreSQL is installed locally, run Alembic + the demo seeder against PostgreSQL. For an immediate local demo before installing PostgreSQL, you may temporarily point `DATABASE_URL` to a local SQLite file (e.g., `sqlite:///./motor_risk_demo.db`) — **do not** commit `.db` files.
 
 ---
 
@@ -11,9 +11,9 @@
 
 | Role | Email | Password | Primary Capabilities |
 | --- | --- | --- | --- |
-| **Policy Administrator** | `policy.admin@agnal.in` | `AgnalAdmin@123` | Policy CRUD, Amendment Wizard + live Preliminary ML preview, PDF upload, resubmissions |
-| **Underwriter** | `underwriter@agnal.in` | `AgnalUW@123` | Prioritised queue, ML/SHAP inspection, manual PDF download, Approve / Reject / Request Info, outcomes |
-| **Auditor / Manager** | `auditor.manager@agnal.in` | `AgnalAudit@123` | Analytics, Audit Logs, Risk Threshold editor (audited), ML Registry, subgroup metrics, retraining check, deploy/rollback |
+| **Policy Administrator** | `policy.admin@motorrisk.in` | `MotorAdmin@123` | Policy CRUD, Amendment Wizard + live Preliminary ML preview, PDF upload, resubmissions |
+| **Underwriter** | `underwriter@motorrisk.in` | `MotorUW@123` | Prioritised queue, ML/SHAP inspection, manual PDF download, Approve / Reject / Request Info, outcomes |
+| **Auditor / Manager** | `auditor.manager@motorrisk.in` | `MotorAudit@123` | Analytics, Audit Logs, Risk Threshold editor (audited), ML Registry, subgroup metrics, retraining check, deploy/rollback |
 
 *Public self-registration is intentionally disabled.*
 

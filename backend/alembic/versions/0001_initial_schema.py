@@ -1,4 +1,4 @@
-"""Initial PostgreSQL-first schema creating all 13 core Agnal tables.
+"""Initial PostgreSQL-first schema creating all 13 core tables.
 
 Revision ID: 0001_initial_schema
 Revises: None

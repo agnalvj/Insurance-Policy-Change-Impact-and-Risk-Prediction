@@ -1,6 +1,6 @@
-# Data Sources, Limitations & Synthetic Assumptions — Agnal (Milestone 1)
+# Data Sources, Limitations & Synthetic Assumptions (Milestone 1)
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **Purpose:** Maintain complete transparency and auditability over every public source, regulatory schedule, limitation, and synthetic-data assumption used in Milestone 1.
 
 > **Critical Validity Disclaimer:** Performance on synthetic adverse outcomes **does not** establish real-world predictive validity. Synthetic data is used strictly to ground domain realism, test leakage-free ML pipelines, verify subgroup monitoring, and support full-stack MVP development.

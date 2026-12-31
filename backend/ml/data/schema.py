@@ -1,4 +1,4 @@
-"""Unified dataset schema, domain constants, and leakage guardrails for Agnal.
+"""Unified dataset schema, domain constants, and leakage guardrails.
 
 This module is the single contract shared across:
 - Milestone 1: synthetic data generation, validation, and EDA

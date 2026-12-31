@@ -1,6 +1,6 @@
-# BACKEND & ML GUIDE — Agnal
+# BACKEND & ML GUIDE
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **OS / Shell Target:** Windows 10/11 (PowerShell 5.1+)  
 **Current Status (Milestone 0):** Directory structure created; **no backend or ML code exists yet.** Commands marked *(Planned)* become runnable in Milestones 1–3.
 
@@ -98,7 +98,7 @@ winget install --id PostgreSQL.PostgreSQL.17 -e
 ```powershell
 Copy-Item .env.example .env
 # Edit .env to set your PostgreSQL password in DATABASE_URL and a strong JWT_SECRET_KEY:
-# DATABASE_URL=postgresql+psycopg://postgres:<YOUR_PASSWORD>@localhost:5432/agnal_insurance_risk
+# DATABASE_URL=postgresql+psycopg://postgres:<YOUR_PASSWORD>@localhost:5432/motor_insurance_risk
 
 # Automatically creates main + test DBs, runs Alembic upgrade head, verifies JSONB columns,
 # seeds demo scenarios, and runs API + E2E pytest suites against live PostgreSQL:
@@ -117,9 +117,9 @@ backend\.venv\Scripts\python.exe -m backend.app.core.seed_demo_users
 ```
 
 Default local demo accounts (override via `.env` — never reuse in production):
-- **Policy Administrator:** `policy.admin@agnal.in` / `AgnalAdmin@123`
-- **Underwriter:** `underwriter@agnal.in` / `AgnalUW@123`
-- **Auditor / Manager:** `auditor.manager@agnal.in` / `AgnalAudit@123`
+- **Policy Administrator:** `policy.admin@motorrisk.in` / `MotorAdmin@123`
+- **Underwriter:** `underwriter@motorrisk.in` / `MotorUW@123`
+- **Auditor / Manager:** `auditor.manager@motorrisk.in` / `MotorAudit@123`
 
 ---
 

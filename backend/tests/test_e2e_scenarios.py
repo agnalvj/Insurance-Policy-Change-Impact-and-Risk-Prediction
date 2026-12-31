@@ -21,7 +21,7 @@ from scripts.seed_demo_scenarios import seed_demo_scenarios
 @pytest.fixture()
 def e2e_ctx(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     custom_db_url = os.getenv("TEST_DATABASE_URL")
-    db_url = custom_db_url or f"sqlite:///{tmp_path / 'e2e_agnal.db'}"
+    db_url = custom_db_url or f"sqlite:///{tmp_path / 'e2e_motor_risk.db'}"
     eng = create_engine_for_url(db_url)
     Session = sessionmaker(autocommit=False, autoflush=False, bind=eng, future=True)
     if custom_db_url:

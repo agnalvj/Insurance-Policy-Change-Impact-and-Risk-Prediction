@@ -1,4 +1,4 @@
-"""Automated live PostgreSQL verification script for Agnal.
+"""Automated live PostgreSQL verification script.
 
 Usage (from repo root, after installing PostgreSQL and configuring .env):
     backend\\.venv\\Scripts\\python.exe -m scripts.verify_postgres
@@ -89,7 +89,7 @@ def main() -> None:
         )
         sys.exit(1)
 
-    main_db = db_url.database or "agnal_insurance_risk"
+    main_db = db_url.database or "motor_insurance_risk"
     test_db = f"{main_db}_test"
     maint_url = db_url.set(database="postgres")
     test_url = db_url.set(database=test_db)

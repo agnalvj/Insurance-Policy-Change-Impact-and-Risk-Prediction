@@ -14,6 +14,6 @@ def health_check() -> dict:
     index = load_registry_index()
     return {
         "status": "ok",
-        "service": "agnal-insurance-risk-api",
+        "service": "motor-insurance-risk-api",
         "active_model_version": index.get("active_version"),
     }

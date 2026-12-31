@@ -11,7 +11,7 @@ from backend.app.core.config import get_settings
 
 
 class Base(DeclarativeBase):
-    """Shared SQLAlchemy 2.0 declarative base for all Agnal ORM models."""
+    """Shared SQLAlchemy 2.0 declarative base for all ORM models."""
 
 
 def create_engine_for_url(database_url: str) -> Engine:

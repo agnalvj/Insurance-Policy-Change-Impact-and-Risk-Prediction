@@ -1,6 +1,6 @@
-# FRONTEND GUIDE — Agnal
+# FRONTEND GUIDE
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **Stack:** React 18 + TypeScript + Tailwind CSS 3 (Vite 6) + React Router 6 + Recharts + Lucide  
 **Current Status (Milestone 4):** **Implemented & Built** (`npx tsc --noEmit` and `npm run build` pass cleanly; `frontend/dist/` built in 7.47s). Live end-to-end integration verification happens in **Milestone 5**.
 

@@ -1,4 +1,4 @@
-# CHANGELOG — Agnal
+# CHANGELOG
 
 All notable project changes are recorded here by milestone.
 
@@ -56,7 +56,7 @@ All notable project changes are recorded here by milestone.
 - Added `ADR-016` and `ADR-017` to `DECISIONS.md`.
 
 ### Fixed
-- Updated default demo email domain from `@agnal.local` (rejected by `email-validator`) to `@agnal.in` in `config.py` and `.env.example`.
+- Updated default demo email domain from `@motorrisk.local` (rejected by `email-validator`) to `@motorrisk.in` in `config.py` and `.env.example`.
 
 ---
 
@@ -88,5 +88,5 @@ All notable project changes are recorded here by milestone.
 ### Added
 - Installed official EnterpriseDB **PostgreSQL 17.5** portable binaries in user-space (`%LOCALAPPDATA%\PostgreSQL\17`, zero admin required) and initialized SCRAM-SHA-256 cluster + gitignored `.env`.
 - Added `scripts/start_postgres.ps1`, `scripts/stop_postgres.ps1`, and `scripts/verify_postgres.py` (with `TEST_DATABASE_URL` isolation in `test_backend_api.py` and `test_e2e_scenarios.py`).
-- Verified live PostgreSQL `17.5`: created `agnal_insurance_risk` & `agnal_insurance_risk_test`, ran Alembic `upgrade head`, verified `14` tables & `10/10` native `jsonb` columns, seeded demo scenarios, and passed `9/9` live API + E2E tests.
+- Verified live PostgreSQL `17.5`: created `motor_insurance_risk` & `motor_insurance_risk_test`, ran Alembic `upgrade head`, verified `14` tables & `10/10` native `jsonb` columns, seeded demo scenarios, and passed `9/9` live API + E2E tests.
 - Added `ADR-020` to `DECISIONS.md` and cleared the final `[!]` PostgreSQL checklist item.

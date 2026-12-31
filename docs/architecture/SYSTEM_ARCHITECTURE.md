@@ -1,13 +1,13 @@
-# System Architecture — Agnal
+# System Architecture
 
-**Project:** Insurance Policy Change Impact and Risk Prediction – Agnal  
+**Project:** Insurance Policy Change Impact and Risk Prediction  
 **Status:** Architecture Finalised (Milestone 0) — Implementation Pending (Milestones 1–5)
 
 ---
 
 ## 1. Architectural Style
 
-Agnal follows a **modular monolith backend** architecture with a **decoupled offline ML pipeline** and a **single-page React + TypeScript frontend**:
+This system follows a **modular monolith backend** architecture with a **decoupled offline ML pipeline** and a **single-page React + TypeScript frontend**:
 
 - **Frontend (`frontend/`):** React + TypeScript + Tailwind CSS SPA using one shared dashboard shell with role-specific navigation, metrics, and actions (`Policy Administrator`, `Underwriter`, `Auditor / Manager`).
 - **Backend (`backend/app/`):** FastAPI layered architecture (`api` → `services` → `repositories` → `models`) using Pydantic v2 schemas, SQLAlchemy 2.0 ORM, JWT authentication, and RBAC.

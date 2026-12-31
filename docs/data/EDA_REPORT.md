@@ -1,4 +1,4 @@
-# Exploratory Data Analysis (EDA) Report — Agnal (Milestone 1)
+# Exploratory Data Analysis (EDA) Report (Milestone 1)
 
 > **Validity Disclaimer:** All policies, amendments, and outcomes analyzed below are **synthetic** records grounded in official Indian Motor Tariff/IRDAI/MoRTH reference schedules and documented assumptions. Metrics and distributions in this report verify pipeline realism and consistency only — they **do not** establish real-world predictive validity.
 

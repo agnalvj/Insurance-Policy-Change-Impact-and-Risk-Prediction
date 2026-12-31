@@ -1,1 +1,1 @@
-"""Agnal FastAPI backend application package."""
+"""FastAPI backend application package."""

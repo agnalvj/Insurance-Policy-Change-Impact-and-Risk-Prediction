@@ -1,4 +1,4 @@
-# Insurance Policy Change Impact and Risk Prediction – Agnal
+# Insurance Policy Change Impact and Risk Prediction
 
 A full-stack Machine Learning application for **Indian motor insurance** (Private Cars & Two-Wheelers) that predicts the probability of an **adverse outcome** resulting from mid-term policy amendments (endorsements), combines ML probabilities with SHAP explainability and deterministic business rules, and supports audited underwriter workflows.
 

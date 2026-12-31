@@ -1,4 +1,4 @@
-"""Domain-grounded prediction-time feature engineering for Agnal (Milestone 2)."""
+"""Domain-grounded prediction-time feature engineering (Milestone 2)."""
 
 from __future__ import annotations
 
