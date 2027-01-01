@@ -230,6 +230,48 @@ export interface VersionCompareResponse {
   to_mandatory_failures: number;
 }
 
+export interface OcrExtractedField {
+  value: unknown;
+  confidence: number;
+  page: number;
+  method: string;
+  snippet: string;
+}
+
+export interface OcrDiscrepancy {
+  code: string;
+  severity: 'WARNING' | 'INFO' | string;
+  field: string;
+  extracted_value: unknown;
+  expected_value: unknown;
+  message: string;
+}
+
+export interface DocumentOcrRead {
+  id: number;
+  document_id: number;
+  run_number: number;
+  status: 'QUEUED' | 'PROCESSING' | 'COMPLETED' | 'FAILED' | string;
+  engine_name: string;
+  engine_version: string | null;
+  extraction_mode: 'PENDING' | 'NATIVE_TEXT' | 'TESSERACT_OCR' | 'HYBRID' | 'FAILED' | string;
+  page_count: number;
+  pages_processed: number;
+  ocr_pages_count: number;
+  overall_confidence: number | null;
+  raw_text: string | null;
+  extracted_fields: Record<string, OcrExtractedField>;
+  discrepancies: OcrDiscrepancy[];
+  error_message: string | null;
+  verification_status: 'UNVERIFIED' | 'VERIFIED' | 'FLAGGED_MISMATCH' | string;
+  verified_by: number | null;
+  verified_at: string | null;
+  verification_notes: string | null;
+  created_by: number | null;
+  created_at: string;
+  completed_at: string | null;
+}
+
 export interface DocumentRead {
   id: number;
   amendment_version_id: number;
@@ -240,6 +282,7 @@ export interface DocumentRead {
   document_type: string;
   uploaded_by: number;
   uploaded_at: string;
+  latest_ocr?: DocumentOcrRead | null;
 }
 
 export interface UnderwriterReviewRead {

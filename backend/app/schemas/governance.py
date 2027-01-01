@@ -8,6 +8,55 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+class OcrExtractedFieldRead(BaseModel):
+    value: Any
+    confidence: float
+    page: int
+    method: str
+    snippet: str
+
+
+class OcrDiscrepancyRead(BaseModel):
+    code: str
+    severity: str
+    field: str
+    extracted_value: Any
+    expected_value: Any
+    message: str
+
+
+class DocumentOcrRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    document_id: int
+    run_number: int
+    status: str
+    engine_name: str
+    engine_version: str | None
+    extraction_mode: str
+    page_count: int
+    pages_processed: int
+    ocr_pages_count: int
+    overall_confidence: float | None
+    raw_text: str | None
+    extracted_fields: dict[str, OcrExtractedFieldRead]
+    discrepancies: list[OcrDiscrepancyRead]
+    error_message: str | None
+    verification_status: str
+    verified_by: int | None
+    verified_at: datetime | None
+    verification_notes: str | None
+    created_by: int | None
+    created_at: datetime
+    completed_at: datetime | None
+
+
+class DocumentOcrVerifyRequest(BaseModel):
+    verification_status: Literal["VERIFIED", "FLAGGED_MISMATCH"]
+    verification_notes: str = Field(min_length=3, max_length=1000)
+
+
 class DocumentRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -20,6 +69,7 @@ class DocumentRead(BaseModel):
     document_type: str
     uploaded_by: int
     uploaded_at: datetime
+    latest_ocr: DocumentOcrRead | None = None
 
 
 class UnderwriterReviewCreate(BaseModel):

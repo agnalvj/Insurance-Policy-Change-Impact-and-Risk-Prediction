@@ -90,3 +90,16 @@ All notable project changes are recorded here by milestone.
 - Added `scripts/start_postgres.ps1`, `scripts/stop_postgres.ps1`, and `scripts/verify_postgres.py` (with `TEST_DATABASE_URL` isolation in `test_backend_api.py` and `test_e2e_scenarios.py`).
 - Verified live PostgreSQL `17.5`: created `motor_insurance_risk` & `motor_insurance_risk_test`, ran Alembic `upgrade head`, verified `14` tables & `10/10` native `jsonb` columns, seeded demo scenarios, and passed `9/9` live API + E2E tests.
 - Added `ADR-020` to `DECISIONS.md` and cleared the final `[!]` PostgreSQL checklist item.
+
+---
+
+## [1.1.0 - Phase 2 Local Advisory PDF OCR] — 2027-01-01
+### Added
+- Added `PyMuPDF`, `pytesseract`, and `Pillow` to `backend/requirements.txt` and installed into `backend/.venv` (using local Tesseract `v5.5.0`).
+- Added env-driven OCR configuration settings (`OCR_ENABLED`, `TESSERACT_CMD`, `OCR_LANGUAGE`, `OCR_DPI`, `OCR_MAX_PAGES`, `OCR_TIMEOUT_SECONDS`, `OCR_MIN_NATIVE_TEXT_CHARS`) to `backend/app/core/config.py` and `.env.example`.
+- Added append-only `DocumentOcrExtraction` ORM model (`document_ocr_extractions`) and Alembic migration `0002_add_document_ocr_extractions.py`.
+- Implemented hybrid digital-first + Tesseract fallback OCR service (`backend/app/services/ocr_service.py`) with Indian motor-insurance field extractors, strictly advisory discrepancy checks (never altering ML probabilities or rules), background execution, and human verification.
+- Added OCR endpoints in `backend/app/api/v1/documents.py` (`GET /documents/{id}/ocr`, `GET /documents/{id}/ocr/history`, `POST /documents/{id}/ocr/run`, `POST /documents/{id}/ocr/verify`) and enriched `DocumentRead` with `latest_ocr`.
+- Added frontend OCR status badges, document type selector, polling while processing, expandable **OCR Inspection Panel**, advisory discrepancies list, raw text toggle, re-run trigger, and Underwriter/Auditor human verification controls in `AmendmentDetailPage.tsx` and `AmendmentSubmitPage.tsx`.
+- Added `backend/tests/test_ocr.py` covering native PDF extraction, real Tesseract scanned-PDF OCR, advisory mismatch isolation, malformed PDF error handling, append-only re-run history, verification, and RBAC.
+- Added `ADR-021` to `DECISIONS.md`.

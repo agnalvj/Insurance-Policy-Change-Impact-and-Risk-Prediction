@@ -26,7 +26,7 @@ def create_app() -> FastAPI:
         description=(
             "Indian motor-insurance (Private Cars & Two-Wheelers) policy amendment risk prediction "
             "API combining calibrated ML (XGBoost + SHAP), deterministic business rules, "
-            "immutable versioning, manual PDF attachments, and audited workflows."
+            "immutable versioning, PDF attachments with local advisory OCR (PyMuPDF + Tesseract), and audited workflows."
         ),
     )
 

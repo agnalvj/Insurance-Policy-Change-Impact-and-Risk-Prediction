@@ -5,6 +5,7 @@ import type {
   AmendmentVersionRead,
   AnalyticsDashboardResponse,
   AuditLogRead,
+  DocumentOcrRead,
   DocumentRead,
   MessageResponse,
   ModelRegistryRead,
@@ -212,6 +213,18 @@ export const documentsApi = {
     }
     return res.blob();
   },
+  getOcr: (docId: number) => request<DocumentOcrRead>(`/documents/${docId}/ocr`),
+  ocrHistory: (docId: number) => request<DocumentOcrRead[]>(`/documents/${docId}/ocr/history`),
+  runOcr: (docId: number) => request<DocumentOcrRead>(`/documents/${docId}/ocr/run`, { method: 'POST' }),
+  verifyOcr: (
+    docId: number,
+    verification_status: 'VERIFIED' | 'FLAGGED_MISMATCH',
+    verification_notes: string
+  ) =>
+    request<DocumentOcrRead>(`/documents/${docId}/ocr/verify`, {
+      method: 'POST',
+      body: JSON.stringify({ verification_status, verification_notes }),
+    }),
 };
 
 export const reviewsApi = {

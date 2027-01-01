@@ -1,6 +1,16 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Download, FileText, GitCompare, Upload } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  Download,
+  FileText,
+  GitCompare,
+  RefreshCw,
+  ScanText,
+  Upload,
+} from 'lucide-react';
 import { RiskAssessmentPanel } from '../components/RiskAssessmentPanel';
 import { MandatoryRuleBadge, RiskTierBadge, WorkflowStatusBadge } from '../components/RiskBadge';
 import { useAuth } from '../hooks/useAuth';
@@ -50,6 +60,12 @@ export function AmendmentDetailPage() {
 
   const [msg, setMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [uploadDocType, setUploadDocType] = useState('SUPPORTING_PDF');
+  const [expandedOcrDocId, setExpandedOcrDocId] = useState<number | null>(null);
+  const [ocrBusyDocId, setOcrBusyDocId] = useState<number | null>(null);
+  const [showRawTextDocId, setShowRawTextDocId] = useState<number | null>(null);
+  const [verifyNotesByDoc, setVerifyNotesByDoc] = useState<Record<number, string>>({});
+  const [ocrPollCount, setOcrPollCount] = useState(0);
 
   const loadAll = useCallback(async () => {
     if (!amendmentId) return;
@@ -86,18 +102,76 @@ export function AmendmentDetailPage() {
   useEffect(() => {
     if (!amendmentId || !selectedVer) return;
     documentsApi.list(amendmentId, selectedVer).then(setDocs).catch(() => {});
+    setOcrPollCount(0);
   }, [amendmentId, selectedVer]);
+
+  // Poll briefly while any attached PDF has QUEUED or PROCESSING OCR
+  useEffect(() => {
+    const hasPending = docs.some(
+      (d) => d.latest_ocr?.status === 'QUEUED' || d.latest_ocr?.status === 'PROCESSING'
+    );
+    if (!hasPending || ocrPollCount >= 6 || !amendmentId || !selectedVer) return;
+    const timer = setTimeout(() => {
+      documentsApi
+        .list(amendmentId, selectedVer)
+        .then(setDocs)
+        .catch(() => {});
+      setOcrPollCount((c) => c + 1);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [docs, ocrPollCount, amendmentId, selectedVer]);
 
   const handleUploadPdf = async (file: File | null) => {
     if (!file || !detail) return;
     setError(null);
     setMsg(null);
     try {
-      await documentsApi.upload(detail.id, selectedVer, file, 'SUPPORTING_PDF');
-      setMsg(`Uploaded ${file.name} to version v${selectedVer}.`);
+      const uploaded = await documentsApi.upload(detail.id, selectedVer, file, uploadDocType);
+      setMsg(`Uploaded ${file.name} to version v${selectedVer}. Local OCR queued.`);
+      setExpandedOcrDocId(uploaded.id);
+      setOcrPollCount(0);
       setDocs(await documentsApi.list(detail.id, selectedVer));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'PDF upload failed.');
+    }
+  };
+
+  const handleRunOcr = async (docId: number) => {
+    setError(null);
+    setMsg(null);
+    setOcrBusyDocId(docId);
+    try {
+      await documentsApi.runOcr(docId);
+      setMsg('Local PyMuPDF + Tesseract OCR run completed.');
+      setExpandedOcrDocId(docId);
+      setDocs(await documentsApi.list(amendmentId, selectedVer));
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'OCR extraction run failed.');
+    } finally {
+      setOcrBusyDocId(null);
+    }
+  };
+
+  const handleVerifyOcr = async (
+    docId: number,
+    verificationStatus: 'VERIFIED' | 'FLAGGED_MISMATCH'
+  ) => {
+    const notes = (verifyNotesByDoc[docId] ?? '').trim();
+    if (notes.length < 3) {
+      setError('Please enter at least 3 characters of verification notes before saving.');
+      return;
+    }
+    setError(null);
+    setMsg(null);
+    setOcrBusyDocId(docId);
+    try {
+      await documentsApi.verifyOcr(docId, verificationStatus, notes);
+      setMsg(`OCR extraction marked as ${verificationStatus}.`);
+      setDocs(await documentsApi.list(amendmentId, selectedVer));
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Failed to save OCR verification.');
+    } finally {
+      setOcrBusyDocId(null);
     }
   };
 
@@ -296,7 +370,7 @@ export function AmendmentDetailPage() {
         </div>
       )}
 
-      {/* Manual PDF Documents */}
+      {/* PDF Documents & Local Advisory OCR */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -304,34 +378,256 @@ export function AmendmentDetailPage() {
               <FileText className="h-4 w-4 text-slate-600" /> Supporting PDF Documents (v{selectedVer})
             </h2>
             <p className="text-[11px] text-slate-500">
-              Manual inspection only — no OCR, AI extraction, or automated form population in MVP.
+              Local PyMuPDF + Tesseract OCR extracts advisory fields for human verification only — it never alters ML scores or auto-approves amendments.
             </p>
           </div>
           {user?.role === 'POLICY_ADMIN' && (
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
-              <Upload className="h-3.5 w-3.5" /> Upload PDF
-              <input type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => handleUploadPdf(e.target.files?.[0] ?? null)} />
-            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={uploadDocType}
+                onChange={(e) => setUploadDocType(e.target.value)}
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              >
+                <option value="SUPPORTING_PDF">Supporting PDF</option>
+                <option value="RC_COPY">RC / e-RC Copy</option>
+                <option value="NCB_CERTIFICATE">NCB Certificate</option>
+                <option value="PREVIOUS_POLICY">Previous Policy</option>
+                <option value="FORM_29_30">Form 29 / 30 Transfer</option>
+                <option value="CLAIM_DISCLOSURE">Claim Disclosure</option>
+                <option value="CNG_ENDORSEMENT">CNG/LPG Endorsement</option>
+              </select>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                <Upload className="h-3.5 w-3.5" /> Upload PDF
+                <input type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => handleUploadPdf(e.target.files?.[0] ?? null)} />
+              </label>
+            </div>
           )}
         </div>
-        <div className="mt-3 space-y-2">
+        <div className="mt-3 space-y-3">
           {docs.length === 0 ? (
             <p className="text-xs text-slate-500">No PDFs attached to version v{selectedVer}.</p>
           ) : (
-            docs.map((doc) => (
-              <div key={doc.id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
-                <div>
-                  <span className="font-medium text-slate-800">{doc.original_filename}</span>
-                  <span className="ml-2 text-slate-500">({(doc.file_size_bytes / 1024).toFixed(1)} KB · {doc.document_type})</span>
+            docs.map((doc) => {
+              const ocr = doc.latest_ocr;
+              const isExpanded = expandedOcrDocId === doc.id;
+              const warnCount = ocr?.discrepancies.filter((d) => d.severity === 'WARNING').length ?? 0;
+              const fieldEntries = ocr ? Object.entries(ocr.extracted_fields) : [];
+              const canRunOcr = user?.role === 'POLICY_ADMIN' || user?.role === 'UNDERWRITER';
+              const canVerifyOcr = user?.role === 'UNDERWRITER' || user?.role === 'AUDITOR_MANAGER';
+              const statusTone =
+                ocr?.status === 'COMPLETED'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : ocr?.status === 'FAILED'
+                    ? 'bg-rose-100 text-rose-800'
+                    : ocr?.status === 'QUEUED' || ocr?.status === 'PROCESSING'
+                      ? 'bg-amber-100 text-amber-800'
+                      : 'bg-slate-200 text-slate-700';
+              const verifyTone =
+                ocr?.verification_status === 'VERIFIED'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : ocr?.verification_status === 'FLAGGED_MISMATCH'
+                    ? 'bg-rose-100 text-rose-800'
+                    : 'bg-slate-200 text-slate-700';
+
+              return (
+                <div key={doc.id} className="rounded-lg border border-slate-200 bg-slate-50 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-slate-800">{doc.original_filename}</span>
+                      <span className="text-slate-500">({(doc.file_size_bytes / 1024).toFixed(1)} KB · {doc.document_type})</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusTone}`}>
+                        OCR: {ocr?.status ?? 'NONE'}
+                      </span>
+                      {ocr?.status === 'COMPLETED' && (
+                        <>
+                          <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600 ring-1 ring-slate-200">
+                            {ocr.extraction_mode} · {ocr.overall_confidence !== null ? `${(ocr.overall_confidence * 100).toFixed(0)}% conf.` : 'N/A'}
+                          </span>
+                          {warnCount > 0 && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                              <AlertTriangle className="h-3 w-3" /> {warnCount} Advisory Warning{warnCount > 1 ? 's' : ''}
+                            </span>
+                          )}
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${verifyTone}`}>
+                            {ocr.verification_status}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        onClick={() => setExpandedOcrDocId(isExpanded ? null : doc.id)}
+                        className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-100"
+                      >
+                        <ScanText className="h-3.5 w-3.5" /> {isExpanded ? 'Hide OCR' : 'Inspect OCR'}
+                      </button>
+                      {canRunOcr && (
+                        <button
+                          disabled={ocrBusyDocId === doc.id}
+                          onClick={() => handleRunOcr(doc.id)}
+                          className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                        >
+                          <RefreshCw className={`h-3.5 w-3.5 ${ocrBusyDocId === doc.id ? 'animate-spin' : ''}`} />
+                          {ocr ? 'Re-run OCR' : 'Run OCR'}
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleDownload(doc)}
+                        className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline"
+                      >
+                        <Download className="h-3.5 w-3.5" /> Download PDF
+                      </button>
+                    </div>
+                  </div>
+
+                  {isExpanded && (
+                    <div className="space-y-3 border-t border-slate-200 bg-white p-3.5">
+                      {!ocr ? (
+                        <p className="text-slate-500">No OCR extraction run recorded yet. Click “Run OCR” to extract text locally.</p>
+                      ) : ocr.status === 'QUEUED' || ocr.status === 'PROCESSING' ? (
+                        <p className="text-amber-700">Local PyMuPDF + Tesseract OCR is running in the background… refreshing automatically.</p>
+                      ) : ocr.status === 'FAILED' ? (
+                        <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-700">
+                          <strong>OCR Failed (Run #{ocr.run_number}):</strong> {ocr.error_message ?? 'Unknown extraction error.'}
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                            <span>
+                              Run #{ocr.run_number} · Engine: <code className="font-mono">{ocr.engine_version ?? ocr.engine_name}</code> · Pages: {ocr.pages_processed}/{ocr.page_count} ({ocr.ocr_pages_count} via Tesseract)
+                            </span>
+                            {ocr.completed_at && <span>Completed: {new Date(ocr.completed_at).toLocaleString()}</span>}
+                          </div>
+
+                          {/* Advisory discrepancies */}
+                          {ocr.discrepancies.length > 0 && (
+                            <div className="space-y-1.5">
+                              <h3 className="text-[11px] font-semibold uppercase tracking-wide text-amber-800">
+                                Advisory Cross-Check Findings (Human Review Required)
+                              </h3>
+                              {ocr.discrepancies.map((disc, idx) => (
+                                <div
+                                  key={`${disc.code}-${idx}`}
+                                  className={`rounded-lg border px-3 py-2 ${
+                                    disc.severity === 'WARNING'
+                                      ? 'border-amber-200 bg-amber-50 text-amber-900'
+                                      : 'border-sky-200 bg-sky-50 text-sky-900'
+                                  }`}
+                                >
+                                  <div className="flex flex-wrap items-center gap-2 font-semibold">
+                                    <span>{disc.severity}</span>
+                                    <code className="font-mono text-[10px]">{disc.code}</code>
+                                  </div>
+                                  <p className="mt-0.5">{disc.message}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Extracted structured fields */}
+                          <div>
+                            <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                              Extracted Indian Motor Fields
+                            </h3>
+                            {fieldEntries.length === 0 ? (
+                              <p className="text-slate-500">No structured fields matched from document text. Inspect raw text or PDF manually.</p>
+                            ) : (
+                              <div className="overflow-x-auto rounded border border-slate-200">
+                                <table className="min-w-full divide-y divide-slate-100 text-left">
+                                  <thead className="bg-slate-50 text-[11px] text-slate-500">
+                                    <tr>
+                                      <th className="px-2.5 py-1.5">Field</th>
+                                      <th className="px-2.5 py-1.5">Extracted Value</th>
+                                      <th className="px-2.5 py-1.5">Confidence</th>
+                                      <th className="px-2.5 py-1.5">Method</th>
+                                      <th className="px-2.5 py-1.5">Page</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                                    {fieldEntries.map(([key, info]) => (
+                                      <tr key={key}>
+                                        <td className="px-2.5 py-1.5 font-sans font-medium text-slate-700">{key}</td>
+                                        <td className="px-2.5 py-1.5 text-slate-900">{String(info.value)}</td>
+                                        <td className={`px-2.5 py-1.5 ${info.confidence < 0.7 ? 'text-amber-700 font-semibold' : 'text-emerald-700'}`}>
+                                          {(info.confidence * 100).toFixed(0)}%
+                                        </td>
+                                        <td className="px-2.5 py-1.5 text-slate-500">{info.method}</td>
+                                        <td className="px-2.5 py-1.5 text-slate-500">p.{info.page}</td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Raw text toggle */}
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setShowRawTextDocId(showRawTextDocId === doc.id ? null : doc.id)}
+                              className="text-[11px] font-medium text-brand-700 hover:underline"
+                            >
+                              {showRawTextDocId === doc.id ? 'Hide Raw Extracted Text' : 'Show Raw Extracted Text'}
+                            </button>
+                            {showRawTextDocId === doc.id && (
+                              <pre className="mt-1.5 max-h-48 overflow-auto whitespace-pre-wrap rounded border border-slate-200 bg-slate-900 p-2.5 font-mono text-[10px] text-slate-100">
+                                {ocr.raw_text || '(empty)'}
+                              </pre>
+                            )}
+                          </div>
+
+                          {/* Human verification metadata & action */}
+                          {ocr.verification_status !== 'UNVERIFIED' && (
+                            <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                              <CheckCircle2 className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${ocr.verification_status === 'VERIFIED' ? 'text-emerald-600' : 'text-rose-600'}`} />
+                              <div>
+                                <strong>{ocr.verification_status}</strong>
+                                {ocr.verified_at && <span> · {new Date(ocr.verified_at).toLocaleString()}</span>}
+                                {ocr.verification_notes && <p className="mt-0.5 text-slate-600">{ocr.verification_notes}</p>}
+                              </div>
+                            </div>
+                          )}
+
+                          {canVerifyOcr && (
+                            <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                              <label className="block text-[11px] font-semibold text-slate-700">
+                                Human Verification (Underwriter / Auditor)
+                              </label>
+                              <input
+                                type="text"
+                                value={verifyNotesByDoc[doc.id] ?? ''}
+                                onChange={(e) => setVerifyNotesByDoc((prev) => ({ ...prev, [doc.id]: e.target.value }))}
+                                placeholder="e.g., Confirmed RC reg number and NCB % visually against attached PDF"
+                                className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                              />
+                              <div className="flex flex-wrap gap-2">
+                                <button
+                                  type="button"
+                                  disabled={ocrBusyDocId === doc.id}
+                                  onClick={() => handleVerifyOcr(doc.id, 'VERIFIED')}
+                                  className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+                                >
+                                  Mark Verified
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={ocrBusyDocId === doc.id}
+                                  onClick={() => handleVerifyOcr(doc.id, 'FLAGGED_MISMATCH')}
+                                  className="rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-800 disabled:opacity-50"
+                                >
+                                  Flag Mismatch
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <button
-                  onClick={() => handleDownload(doc)}
-                  className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline"
-                >
-                  <Download className="h-3.5 w-3.5" /> Download PDF
-                </button>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>

@@ -8,7 +8,7 @@ Steps performed:
 2. Connects to the maintenance 'postgres' DB, prints server version, and ensures
    both main DB and '<db>_test' DB exist.
 3. Runs Alembic `upgrade head` against DATABASE_URL.
-4. Verifies all 14 tables (13 core + alembic_version) exist and JSON columns use native jsonb.
+4. Verifies all 15 tables (14 core + alembic_version) exist and JSON columns use native jsonb.
 5. Seeds demo scenarios idempotently via `scripts.seed_demo_scenarios`.
 6. Runs backend API & E2E pytest suites against TEST_DATABASE_URL pointing at '<db>_test'.
 """
@@ -32,6 +32,7 @@ EXPECTED_TABLES = {
     "amendment_versions",
     "amendments",
     "audit_logs",
+    "document_ocr_extractions",
     "model_registry",
     "outcome_records",
     "password_reset_tokens",
@@ -54,6 +55,8 @@ EXPECTED_JSONB_COLUMNS = [
     ("model_registry", "default_thresholds"),
     ("audit_logs", "before_state"),
     ("audit_logs", "after_state"),
+    ("document_ocr_extractions", "extracted_fields"),
+    ("document_ocr_extractions", "discrepancies"),
 ]
 
 
@@ -126,7 +129,7 @@ def main() -> None:
         if missing:
             print(f"[ERROR] Missing tables: {missing}")
             sys.exit(1)
-        print(f"   Tables verified: {len(tables)} (all 13 core + alembic_version)")
+        print(f"   Tables verified: {len(tables)} (all 14 core + alembic_version)")
 
         with eng.connect() as conn:
             for tbl, col in EXPECTED_JSONB_COLUMNS:

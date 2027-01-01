@@ -90,3 +90,11 @@ One cohesive enterprise insurance dashboard layout adapting navigation, KPIs, an
 | `VITE_API_BASE_URL` is `undefined` | Variable missing `VITE_` prefix or dev server not restarted | Define `VITE_API_BASE_URL` in `frontend/.env.local` and restart `npm run dev` |
 | `401 Unauthorized` loop | Expired JWT token | Clear local session and sign in again |
 | TypeScript build failures | Schema drift between backend and `src/types/` | Update TypeScript interfaces to match current FastAPI OpenAPI schema |
+
+---
+
+## 8. PDF OCR Inspection Panel (Phase 2)
+
+- On **Amendment Submit (`AmendmentSubmitPage`)**, `POLICY_ADMIN` can choose a document type (`RC_COPY`, `NCB_CERTIFICATE`, `PREVIOUS_POLICY`, `FORM_29_30`, `CLAIM_DISCLOSURE`, `CNG_ENDORSEMENT`, `SUPPORTING_PDF`) when attaching an optional PDF. Uploads automatically queue local PyMuPDF + Tesseract OCR on the backend.
+- On **Amendment Detail (`AmendmentDetailPage`)**, each uploaded PDF displays OCR status, extraction mode (`NATIVE_TEXT` / `TESSERACT_OCR` / `HYBRID`), overall confidence, advisory warning count, and human verification status (`UNVERIFIED` / `VERIFIED` / `FLAGGED_MISMATCH`).
+- Expand **Inspect OCR** to view advisory discrepancy warnings, extracted Indian motor fields, raw text, **Re-run OCR** (`POLICY_ADMIN` / `UNDERWRITER`), and **Mark Verified / Flag Mismatch** controls (`UNDERWRITER` / `AUDITOR_MANAGER`).

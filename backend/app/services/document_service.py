@@ -1,6 +1,8 @@
-"""Manual-inspection PDF upload and secure authenticated download service.
+"""PDF upload and secure authenticated download service.
 
-MVP exclusions: NO OCR, NO AI document parsing, NO automatic extraction, NO auto-population.
+Phase 2 adds optional local advisory OCR (`backend.app.services.ocr_service`) using
+PyMuPDF + Tesseract. OCR never alters submitted amendment payloads, mandatory rule
+results, or ML risk predictions.
 """
 
 from __future__ import annotations

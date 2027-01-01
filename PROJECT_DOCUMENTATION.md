@@ -304,15 +304,20 @@ ML risk, explainability, deterministic rules, and workflow routing remain separa
 
 ---
 
-## 15. PDF Document Management
+## 15. PDF Document Management & Local Advisory OCR (Phase 2)
 
-*Status: **Implemented (Milestone 3)** in [document_service.py](backend/app/services/document_service.py) and [documents.py](backend/app/api/v1/documents.py) — manual inspection only; extension, MIME, `%PDF-` magic-byte, and `10 MB` cap enforced.*
+*Status: **Implemented (Milestone 3 + Phase 2 OCR)** in [document_service.py](backend/app/services/document_service.py), [ocr_service.py](backend/app/services/ocr_service.py), and [documents.py](backend/app/api/v1/documents.py).*
 
-- Manual inspection only (MVP excludes OCR, AI parsing, extraction, auto-population).
 - Accepted format: PDF only (`.pdf` extension, `application/pdf` MIME, `%PDF-` header check).
 - Size limit configurable (`MAX_PDF_SIZE_MB`, default `10` MB).
 - Stored under UUID-generated filenames in `storage/documents/` (no client-supplied paths).
 - Linked to `amendment_version_id`; downloaded/viewed strictly via authenticated, RBAC-checked API endpoint.
+- **Local Advisory OCR (Phase 2 — `ADR-021`, supersedes MVP `ADR-009`):**
+  - Digital-first hybrid pipeline: **PyMuPDF (`pymupdf`)** extracts native embedded text first; scanned/image-only pages fall back to 300-DPI rasterization + **Pillow** preprocessing + local **Tesseract OCR (`pytesseract`)** — 100% offline/on-premise.
+  - Parses Indian motor fields (`registration_number`, `policy_number`, `chassis_number`, `engine_number`, `idv_inr`, `ncb_pct`, `fuel_type`, `owner_name`, `transfer_date`, `claim_date`, `cng_lpg_retrofit_mentioned`) with page/method/confidence metadata.
+  - Cross-checks extracted values against `policy` and `amendment_version.payload_snapshot` as **strictly advisory** `WARNING`/`INFO` findings (`OCR_REG_NUMBER_MISMATCH`, `OCR_POLICY_NUMBER_MISMATCH`, `OCR_NCB_MISMATCH`, `OCR_IDV_DEVIATION`, `OCR_FUEL_MISMATCH`, `OCR_LOW_CONFIDENCE`). Never alters ML probabilities, mandatory rules, or workflow routing.
+  - Append-only history stored in `document_ocr_extractions` (Alembic migration `0002_add_document_ocr`); human verification (`VERIFIED` / `FLAGGED_MISMATCH`) restricted to `UNDERWRITER` / `AUDITOR_MANAGER` and logged in `audit_logs`.
+  - Endpoints: `GET /documents/{doc_id}/ocr`, `GET /documents/{doc_id}/ocr/history`, `POST /documents/{doc_id}/ocr/run`, `POST /documents/{doc_id}/ocr/verify`.
 
 ---
 

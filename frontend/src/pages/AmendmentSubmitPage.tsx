@@ -54,6 +54,7 @@ export function AmendmentSubmitPage() {
   const [payload, setPayload] = useState<AmendmentPayload>(DEFAULT_PAYLOAD);
   const [changeSummary, setChangeSummary] = useState('Initial amendment submission');
   const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [documentType, setDocumentType] = useState('SUPPORTING_PDF');
   const [preview, setPreview] = useState<PreliminaryAssessResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -101,7 +102,7 @@ export function AmendmentSubmitPage() {
     try {
       const created = await amendmentsApi.create(policyId, payload, changeSummary);
       if (pdfFile) {
-        await documentsApi.upload(created.id, 1, pdfFile, 'SUPPORTING_PDF');
+        await documentsApi.upload(created.id, 1, pdfFile, documentType);
       }
       navigate(`/amendments/${created.id}`);
     } catch (err) {
@@ -257,16 +258,31 @@ export function AmendmentSubmitPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
           </div>
-          <div>
+          <div className="space-y-1.5">
             <label className="text-xs font-medium text-slate-700">
-              Supporting PDF (optional — manual inspection only, no OCR/AI)
+              Supporting PDF (optional — auto-queued for local PyMuPDF + Tesseract advisory OCR)
             </label>
-            <input
-              type="file"
-              accept="application/pdf,.pdf"
-              onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
-              className="mt-1 block w-full text-xs text-slate-600"
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={documentType}
+                onChange={(e) => setDocumentType(e.target.value)}
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              >
+                <option value="SUPPORTING_PDF">Supporting PDF</option>
+                <option value="RC_COPY">RC / e-RC Copy</option>
+                <option value="NCB_CERTIFICATE">NCB Certificate</option>
+                <option value="PREVIOUS_POLICY">Previous Policy</option>
+                <option value="FORM_29_30">Form 29 / 30 Transfer</option>
+                <option value="CLAIM_DISCLOSURE">Claim Disclosure</option>
+                <option value="CNG_ENDORSEMENT">CNG/LPG Endorsement</option>
+              </select>
+              <input
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
+                className="block flex-1 text-xs text-slate-600"
+              />
+            </div>
           </div>
         </div>
 

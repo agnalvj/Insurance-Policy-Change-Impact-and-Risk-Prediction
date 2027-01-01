@@ -1,11 +1,11 @@
-"""PostgreSQL-first SQLAlchemy 2.0 ORM models (all 13 core tables).
+"""PostgreSQL-first SQLAlchemy 2.0 ORM models (all 14 core tables).
 
 Uses `JSON().with_variant(JSONB(), "postgresql")` so PostgreSQL gets native JSONB
 while isolated automated tests can run cleanly on SQLite.
 
 Append-only immutability:
-`amendment_versions`, `risk_assessments`, `rule_evaluations`, `underwriter_reviews`,
-`risk_threshold_configs`, and `audit_logs` are never updated or overwritten in place.
+`amendment_versions`, `risk_assessments`, `rule_evaluations`, `document_ocr_extractions`,
+`underwriter_reviews`, `risk_threshold_configs`, and `audit_logs` are never overwritten in place.
 """
 
 from __future__ import annotations
@@ -242,6 +242,53 @@ class AmendmentDocument(Base):
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
     amendment_version: Mapped["AmendmentVersion"] = relationship(back_populates="documents")
+    ocr_extractions: Mapped[list["DocumentOcrExtraction"]] = relationship(
+        back_populates="document",
+        order_by="DocumentOcrExtraction.run_number",
+        cascade="all, delete-orphan",
+    )
+
+    @property
+    def latest_ocr(self) -> "DocumentOcrExtraction | None":
+        return self.ocr_extractions[-1] if self.ocr_extractions else None
+
+
+class DocumentOcrExtraction(Base):
+    __tablename__ = "document_ocr_extractions"
+    __table_args__ = (
+        UniqueConstraint("document_id", "run_number", name="uq_doc_ocr_run_number"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[int] = mapped_column(
+        ForeignKey("amendment_documents.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    run_number: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="QUEUED", nullable=False)  # QUEUED | PROCESSING | COMPLETED | FAILED
+    engine_name: Mapped[str] = mapped_column(String(80), default="pymupdf+tesseract", nullable=False)
+    engine_version: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    extraction_mode: Mapped[str] = mapped_column(
+        String(32), default="PENDING", nullable=False
+    )  # PENDING | NATIVE_TEXT | TESSERACT_OCR | HYBRID | FAILED
+    page_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    pages_processed: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    ocr_pages_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    overall_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    raw_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    extracted_fields: Mapped[dict[str, Any]] = mapped_column(JSONType, default=dict, nullable=False)
+    discrepancies: Mapped[list[dict[str, Any]]] = mapped_column(JSONType, default=list, nullable=False)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    verification_status: Mapped[str] = mapped_column(
+        String(24), default="UNVERIFIED", nullable=False
+    )  # UNVERIFIED | VERIFIED | FLAGGED_MISMATCH
+    verified_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    verification_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    document: Mapped["AmendmentDocument"] = relationship(back_populates="ocr_extractions")
 
 
 class UnderwriterReview(Base):

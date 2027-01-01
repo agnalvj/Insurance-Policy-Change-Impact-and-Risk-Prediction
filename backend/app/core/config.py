@@ -43,9 +43,16 @@ class Settings(BaseSettings):
     DEMO_AUDITOR_EMAIL: str = "auditor.manager@motorrisk.in"
     DEMO_AUDITOR_PASSWORD: str = "MotorAudit@123"
 
-    # PDF document storage (manual inspection only — no OCR or AI parsing in MVP)
+    # PDF document storage & optional local advisory OCR (PyMuPDF + Tesseract)
     PDF_STORAGE_DIR: str = str(REPO_ROOT / "storage" / "documents")
     MAX_PDF_SIZE_MB: int = 10
+    OCR_ENABLED: bool = True
+    TESSERACT_CMD: str = ""
+    OCR_LANGUAGE: str = "eng"
+    OCR_DPI: int = 300
+    OCR_MAX_PAGES: int = 10
+    OCR_TIMEOUT_SECONDS: int = 30
+    OCR_MIN_NATIVE_TEXT_CHARS: int = 40
 
     # Observation window & initial ML threshold defaults (aligned with Milestone 2 v1.0.0)
     OUTCOME_REPORTING_LAG_DAYS: int = 90

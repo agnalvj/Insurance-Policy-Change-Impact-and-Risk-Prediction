@@ -170,4 +170,20 @@ backend\.venv\Scripts\python.exe -m pytest backend/tests/ -v
 | `ModuleNotFoundError` | Wrong Python interpreter active | Activate `.\backend\.venv\Scripts\Activate.ps1` and verify `where python` |
 | `ExecutionPolicy` error activating venv | Windows PowerShell restricted script policy | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | `401 Unauthorized` on API calls | Missing/expired JWT or wrong `JWT_SECRET_KEY` | Re-authenticate via `/api/v1/auth/login` and verify `.env` matches running server |
-| PDF upload rejected | Invalid extension/MIME, non-PDF magic bytes, or > `MAX_PDF_SIZE_MB` | Upload a valid PDF within the configured size cap (no OCR/AI parsing in MVP) |
+| PDF upload rejected | Invalid extension/MIME, non-PDF magic bytes, or > `MAX_PDF_SIZE_MB` | Upload a valid PDF within the configured size cap |
+| OCR status `FAILED` or Tesseract unavailable | Missing `tesseract.exe` or encrypted/malformed PDF | Install Tesseract OCR (verified at `C:\Program Files\Tesseract-OCR\tesseract.exe`), or set `TESSERACT_CMD` in `.env` |
+
+---
+
+## 11. Local Advisory PDF OCR Setup (Phase 2)
+
+- **System prerequisite:** Tesseract OCR (installed locally at `C:\Program Files\Tesseract-OCR\tesseract.exe`, `v5.5.0`).
+- **Python packages (in `backend/.venv`):** `PyMuPDF`, `pytesseract`, `Pillow`.
+- **Environment variables (`.env`):** `OCR_ENABLED=true`, `TESSERACT_CMD=` (blank auto-detects from `PATH` or default Windows install), `OCR_LANGUAGE=eng`, `OCR_DPI=300`, `OCR_MAX_PAGES=10`, `OCR_TIMEOUT_SECONDS=30`.
+- **Behavior:** Digital PDFs extract native embedded text via PyMuPDF first; scanned/image-only pages fall back to 300-DPI rasterization + Pillow preprocessing + Tesseract OCR. Extracted fields and discrepancy flags are stored append-only in `document_ocr_extractions` and are strictly **advisory** (never altering ML probabilities or mandatory rules).
+- **Endpoints:**
+  - `POST /api/v1/amendments/{id}/versions/{v}/documents` (auto-queues OCR when `OCR_ENABLED=true` and `run_ocr=true`)
+  - `GET /api/v1/documents/{doc_id}/ocr`
+  - `GET /api/v1/documents/{doc_id}/ocr/history`
+  - `POST /api/v1/documents/{doc_id}/ocr/run` (`POLICY_ADMIN`, `UNDERWRITER`)
+  - `POST /api/v1/documents/{doc_id}/ocr/verify` (`UNDERWRITER`, `AUDITOR_MANAGER`)

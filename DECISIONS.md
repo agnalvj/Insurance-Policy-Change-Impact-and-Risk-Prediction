@@ -176,3 +176,11 @@
 - **Context:** The local Windows account lacks Administrator/UAC privileges required by system-wide installers (`winget` / EDB installer).
 - **Decision:** Install official EnterpriseDB PostgreSQL 17.5 x64 portable binaries into `%LOCALAPPDATA%\PostgreSQL\17` (core `pgsql/bin`, `pgsql/lib`, `pgsql/share` extracted via `tar.exe`), initialize a UTF-8 SCRAM-SHA-256 cluster with generated random credentials stored strictly in gitignored `.env`, provide `scripts/start_postgres.ps1` and `scripts/stop_postgres.ps1`, and run `scripts/verify_postgres.py`.
 - **Consequences:** Full live PostgreSQL 17.5 verification achieved with zero admin rights (`14` tables, `10/10` native `jsonb` columns, demo seed, and `9/9` live API+E2E tests passing).
+
+---
+
+## ADR-021: Local Advisory PDF OCR via PyMuPDF + Tesseract (Supersedes ADR-009 for Phase 2)
+- **Status:** Accepted (Phase 2)
+- **Context:** Stakeholders requested automated extraction of Indian motor-insurance document fields (registration number, policy number, IDV, NCB %, fuel type, chassis/engine, dates) from uploaded PDFs while maintaining local PII data residency and zero external cloud dependencies.
+- **Decision:** Implement a digital-first hybrid OCR pipeline in `backend/app/services/ocr_service.py` using **PyMuPDF (`pymupdf`)** for native text extraction and 300-DPI rendering + **Pillow** preprocessing + local **Tesseract OCR (`pytesseract`)** fallback for scanned pages. Persist every run in a new append-only `document_ocr_extractions` table (migration `0002_add_document_ocr`). Cross-check extracted fields strictly as **advisory** `WARNING` / `INFO` findings requiring human verification (`UNDERWRITER` / `AUDITOR_MANAGER`). Keep OCR completely decoupled from ML risk scoring and mandatory business rules (`ADR-006`).
+- **Consequences:** Zero external PII transfer, fast native-PDF extraction with scanned-image fallback, immutable OCR run history and audit logging, and strict preservation of ML/workflow integrity.
